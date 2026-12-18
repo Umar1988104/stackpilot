@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StackPilot: find the right tools for your goal</title>
+<meta name="description" content="Describe what you want to build. StackPilot plans the steps, picks tools within your budget and shows how safe your data is.">
+<meta name="theme-color" content="#0f2438">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="update-banner" class="banner" hidden>
+  <span>New version available.</span>
+  <button type="button" id="update-btn">Refresh</button>
+</div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="StackPilot home">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M7 22 L14 10 L20 19 L26 9" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="22" r="2.6" fill="var(--paper)"/><circle cx="26" cy="9" r="2.6" fill="var(--signal)"/></svg>
+    StackPilot
+  </a>
+  <button type="button" id="install-btn" class="ghost" hidden>Install app</button>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Say what you want to build. Get the toolchain.</h1>
+    <p class="lead">StackPilot plans each step, picks tools that fit your budget and skills, and tells you which ones are safe for your data.</p>
+
+    <form id="goal-form" class="goal" autocomplete="off">
+      <label for="goal-input" class="sr">Describe your goal</label>
+      <input id="goal-input" type="text" placeholder="Website for my coaching center with ₹0">
+      <button type="submit">Plan it</button>
+    </form>
+    <p id="goal-note" class="note" role="status">Smart search arrives in Stage 2. For now this is the app shell.</p>
+
+    <ol class="route" aria-label="Example plan shape">
+      <li><b>Idea</b><span class="slot">tool slot</span></li>
+      <li><b>Design</b><span class="slot">tool slot</span></li>
+      <li><b>Content</b><span class="slot">tool slot</span></li>
+      <li><b>Code</b><span class="slot">tool slot</span></li>
+      <li><b>Hosting</b><span class="slot">tool slot</span></li>
+      <li><b>Launch</b><span class="slot">tool slot</span></li>
+    </ol>
+    <p class="note">Each slot fills with 2 or 3 ranked tools once the catalog and engine are built.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="h-health">
+      <h2 id="h-health">Stage 0 self-check</h2>
+      <p class="note">Everything below should show a tick. This is your test checklist.</p>
+      <ul id="health" class="health"></ul>
+      <p class="note" id="version-line"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="h-road">
+      <h2 id="h-road">Roadmap</h2>
+      <ol id="stages" class="stages"></ol>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>Tool information is based on public policies and carries a source and a date. It is guidance, not a guarantee.</p>
+</footer>
+
+<script src="js/parser.js" defer></script>
+<script src="js/fuzzy.js" defer></script>
+<script src="js/genetic.js" defer></script>
+<script src="js/neural.js" defer></script>
+<script src="js/flowchart.js" defer></script>
+<script src="js/ui.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
