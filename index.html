@@ -2,70 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StackPilot: find the right tools for your goal</title>
 <meta name="description" content="Describe what you want to build. StackPilot plans the steps, picks tools within your budget and shows how safe your data is.">
-<meta name="theme-color" content="#0f2438">
+<meta name="theme-color" content="#070b16">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-<div id="update-banner" class="banner" hidden>
-  <span>New version available.</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+</defs>
+</svg>
+
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<div id="update-banner" class="banner glass" hidden>
+  <span>New version available</span>
   <button type="button" id="update-btn">Refresh</button>
 </div>
 
-<header class="top">
-  <a class="brand" href="./" aria-label="StackPilot home">
-    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M7 22 L14 10 L20 19 L26 9" fill="none" stroke="var(--paper)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="22" r="2.6" fill="var(--paper)"/><circle cx="26" cy="9" r="2.6" fill="var(--signal)"/></svg>
+<nav class="nav glass" aria-label="Main">
+  <a class="brand" href="./">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#30d5c8"/></linearGradient></defs><path d="M7 22 L14 10 L20 19 L26 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     StackPilot
   </a>
-  <button type="button" id="install-btn" class="ghost" hidden>Install app</button>
-</header>
+  <div class="links"><a href="#plan">Preview</a><a href="#features">Features</a><a href="#stages">Roadmap</a><a href="#check">Status</a></div>
+  <button type="button" id="install-btn" class="btn sm" hidden>Install</button>
+</nav>
 
 <main>
   <section class="hero">
-    <h1>Say what you want to build. Get the toolchain.</h1>
-    <p class="lead">StackPilot plans each step, picks tools that fit your budget and skills, and tells you which ones are safe for your data.</p>
+    <p class="pill glass"><span class="live"></span>Stage 0 is live</p>
+    <h1>Tell it the goal.<br>Get the whole stack.</h1>
+    <p class="lead">StackPilot plans every step, picks tools that fit your budget and skills, and shows how safe your data is with each one.</p>
 
-    <form id="goal-form" class="goal" autocomplete="off">
+    <form id="goal-form" class="search glass" autocomplete="off">
+      <svg class="ico"><use href="#i-search"/></svg>
       <label for="goal-input" class="sr">Describe your goal</label>
       <input id="goal-input" type="text" placeholder="Website for my coaching center with ₹0">
-      <button type="submit">Plan it</button>
+      <button class="btn" type="submit">Plan it</button>
     </form>
-    <p id="goal-note" class="note" role="status">Smart search arrives in Stage 2. For now this is the app shell.</p>
-
-    <ol class="route" aria-label="Example plan shape">
-      <li><b>Idea</b><span class="slot">tool slot</span></li>
-      <li><b>Design</b><span class="slot">tool slot</span></li>
-      <li><b>Content</b><span class="slot">tool slot</span></li>
-      <li><b>Code</b><span class="slot">tool slot</span></li>
-      <li><b>Hosting</b><span class="slot">tool slot</span></li>
-      <li><b>Launch</b><span class="slot">tool slot</span></li>
-    </ol>
-    <p class="note">Each slot fills with 2 or 3 ranked tools once the catalog and engine are built.</p>
+    <div class="chips" id="chips"></div>
+    <p class="note" id="goal-note" role="status">The real goal parser arrives in Stage 2. Try the sample plan below.</p>
   </section>
 
-  <div class="grid">
-    <section class="panel" aria-labelledby="h-health">
-      <h2 id="h-health">Stage 0 self-check</h2>
-      <p class="note">Everything below should show a tick. This is your test checklist.</p>
-      <ul id="health" class="health"></ul>
-      <p class="note" id="version-line"></p>
-    </section>
+  <section id="plan" class="demo glass" data-spot>
+    <header>
+      <div><h2>Sample plan</h2><p class="note">Made-up tools and scores, only to show how it will feel.</p></div>
+      <span class="badge">Sample data</span>
+    </header>
+    <div class="flow" id="flow"></div>
+    <div class="ctrl">
+      <label for="budget">Monthly budget <output id="budget-out">₹0</output></label>
+      <input id="budget" type="range" min="0" max="3000" step="100" value="0">
+    </div>
+    <div class="stats">
+      <div><small>Total cost</small><b id="s-cost">₹0</b></div>
+      <div><small>Average trust</small><b id="s-trust">0</b></div>
+      <div><small>Steps covered</small><b>6 of 6</b></div>
+    </div>
+  </section>
 
-    <section class="panel" aria-labelledby="h-road">
-      <h2 id="h-road">Roadmap</h2>
-      <ol id="stages" class="stages"></ol>
-    </section>
-  </div>
+  <section id="features" class="bento">
+    <h2 class="sec">Built to be the neutral one</h2>
+    <article class="tile glass wide rv" data-spot><svg class="ico"><use href="#i-shield"/></svg><h3>Know where your data goes</h3><p>A 0 to 100 trust badge for every tool, based on its public policy, with a source link and a date.</p><div class="mini"><i style="--v:92"></i><i style="--v:78"></i><i style="--v:61"></i></div></article>
+    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-sliders"/></svg><h3>Budget mode</h3><p>Drag a slider and the whole chain re-plans.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-users"/></svg><h3>Team mode</h3><p>Tasks split by each person's skill.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-link"/></svg><h3>Compatibility</h3><p>Warns you before a handoff between tools breaks.</p></article>
+    <article class="tile glass wide rv" data-spot><svg class="ico"><use href="#i-cpu"/></svg><h3>See the engine think</h3><p>Brain View shows fuzzy rules firing and a genetic algorithm improving the plan, generation by generation.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-down"/></svg><h3>Works offline</h3><p>Load it once and it keeps working.</p></article>
+  </section>
+
+  <section id="stages" class="road">
+    <h2 class="sec">Roadmap</h2>
+    <ol id="stage-list" class="rail"></ol>
+  </section>
+
+  <section id="check" class="glass panel" data-spot>
+    <h2>Stage 0 self-check</h2>
+    <p class="note">Every row should show a tick.</p>
+    <ul id="health" class="health"></ul>
+    <p class="note" id="version-line"></p>
+  </section>
 </main>
 
-<footer>
-  <p>Tool information is based on public policies and carries a source and a date. It is guidance, not a guarantee.</p>
-</footer>
+<footer><p>Tool information is based on public policies, with a source and a date. It is guidance, not a guarantee.</p></footer>
 
 <script src="js/parser.js" defer></script>
 <script src="js/fuzzy.js" defer></script>
