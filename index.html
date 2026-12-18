@@ -21,6 +21,9 @@
 <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
 <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
 </defs>
 </svg>
 
@@ -40,20 +43,23 @@
   <button type="button" id="install-btn" class="btn sm" hidden>Install</button>
 </nav>
 
-<main>
-  <section class="hero">
-    <p class="pill glass"><span class="live"></span>Stage 0 is live</p>
-    <h1>Tell it the goal.<br>Get the whole stack.</h1>
-    <p class="lead">StackPilot plans every step, picks tools that fit your budget and skills, and shows how safe your data is with each one.</p>
+<nav class="dock glass" aria-label="Sections"><a href="#top" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></a><a href="#plan" aria-label="Plan"><svg viewBox="0 0 24 24"><use href="#i-sliders"/></svg></a><a href="#features" aria-label="Features"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></a><a href="#stages" aria-label="Roadmap"><svg viewBox="0 0 24 24"><use href="#i-route"/></svg></a><a href="#check" aria-label="Status"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></a></nav>
 
-    <form id="goal-form" class="search glass" autocomplete="off">
-      <svg class="ico"><use href="#i-search"/></svg>
+<main id="top">
+  <section class="hero">
+    <div class="fl glass a"><b>92</b>Trust score</div><div class="fl glass b"><b>₹0</b>Free stack</div><div class="fl glass c"><b>4</b>Team plan</div>
+    <p class="pill glass" style="--i:0"><span class="live"></span>Stage 0 is live</p>
+    <h1 style="--i:1">Tell it the goal.<br>Get the whole stack.</h1>
+    <p class="lead" style="--i:2">StackPilot plans every step, picks tools that fit your budget and skills, and shows how safe your data is with each one.</p>
+
+    <form id="goal-form" class="search glass" style="--i:3" autocomplete="off">
+      <svg class="ico" viewBox="0 0 24 24"><use href="#i-search"/></svg>
       <label for="goal-input" class="sr">Describe your goal</label>
       <input id="goal-input" type="text" placeholder="Website for my coaching center with ₹0">
       <button class="btn" type="submit">Plan it</button>
     </form>
-    <div class="chips" id="chips"></div>
-    <p class="note" id="goal-note" role="status">The real goal parser arrives in Stage 2. Try the sample plan below.</p>
+    <div class="chips" id="chips" style="--i:4"></div>
+    <p class="note" id="goal-note" role="status" style="--i:5">The real goal parser arrives in Stage 2. Try the sample plan below.</p>
   </section>
 
   <section id="plan" class="demo glass" data-spot>
@@ -75,12 +81,12 @@
 
   <section id="features" class="bento">
     <h2 class="sec">Built to be the neutral one</h2>
-    <article class="tile glass wide rv" data-spot><svg class="ico"><use href="#i-shield"/></svg><h3>Know where your data goes</h3><p>A 0 to 100 trust badge for every tool, based on its public policy, with a source link and a date.</p><div class="mini"><i style="--v:92"></i><i style="--v:78"></i><i style="--v:61"></i></div></article>
-    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-sliders"/></svg><h3>Budget mode</h3><p>Drag a slider and the whole chain re-plans.</p></article>
-    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-users"/></svg><h3>Team mode</h3><p>Tasks split by each person's skill.</p></article>
-    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-link"/></svg><h3>Compatibility</h3><p>Warns you before a handoff between tools breaks.</p></article>
-    <article class="tile glass wide rv" data-spot><svg class="ico"><use href="#i-cpu"/></svg><h3>See the engine think</h3><p>Brain View shows fuzzy rules firing and a genetic algorithm improving the plan, generation by generation.</p></article>
-    <article class="tile glass rv" data-spot><svg class="ico"><use href="#i-down"/></svg><h3>Works offline</h3><p>Load it once and it keeps working.</p></article>
+    <article class="tile glass wide rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-shield"/></svg><h3>Know where your data goes</h3><p>A 0 to 100 trust badge for every tool, based on its public policy, with a source link and a date.</p><div class="mini"><i style="--v:92"></i><i style="--v:78"></i><i style="--v:61"></i></div></article>
+    <article class="tile glass rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-sliders"/></svg><h3>Budget mode</h3><p>Drag a slider and the whole chain re-plans.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-users"/></svg><h3>Team mode</h3><p>Tasks split by each person's skill.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-link"/></svg><h3>Compatibility</h3><p>Warns you before a handoff between tools breaks.</p></article>
+    <article class="tile glass wide rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-cpu"/></svg><h3>See the engine think</h3><p>Brain View shows fuzzy rules firing and a genetic algorithm improving the plan, generation by generation.</p></article>
+    <article class="tile glass rv" data-spot><svg class="ico" viewBox="0 0 24 24"><use href="#i-down"/></svg><h3>Works offline</h3><p>Load it once and it keeps working.</p></article>
   </section>
 
   <section id="stages" class="road">
@@ -105,5 +111,11 @@
 <script src="js/flowchart.js" defer></script>
 <script src="js/ui.js" defer></script>
 <script src="js/app.js" defer></script>
+<script>
+window.addEventListener("load",()=>{const L=[...document.querySelectorAll(".links a,.dock a")],S=["plan","features","stages","check"].map(i=>document.getElementById(i));
+const on=id=>L.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
+const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&on(e.target.id)),{rootMargin:"-45% 0px -50% 0px"});S.forEach(x=>o.observe(x));
+addEventListener("scroll",()=>{if(scrollY<300)on("top")},{passive:true});});
+</script>
 </body>
 </html>
