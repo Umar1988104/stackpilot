@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StackPilot: find the right tools for your goal</title>
 <meta name="description" content="Describe what you want to build. StackPilot plans the steps, picks tools within your budget and shows how safe your data is.">
-<meta name="theme-color" content="#070b16">
+<meta name="theme-color" content="#f5f5f7">
+<script>try{var t=localStorage.getItem("sp-theme")||"light";document.documentElement.dataset.theme=t;if(t=="dark")document.querySelector('meta[name=theme-color]').content="#0a0a0c"}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -24,6 +25,8 @@
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
 </defs>
 </svg>
 
@@ -41,6 +44,7 @@
   </a>
   <div class="links"><a href="#plan">Preview</a><a href="#features">Features</a><a href="#stages">Roadmap</a><a href="#check">Status</a></div>
   <button type="button" id="install-btn" class="btn sm" hidden>Install</button>
+  <button type="button" id="theme" class="tog" aria-label="Switch light or dark theme"><i><svg class="s" viewBox="0 0 24 24"><use href="#i-sun"/></svg><svg class="m" viewBox="0 0 24 24"><use href="#i-moon"/></svg></i></button>
 </nav>
 
 <nav class="dock glass" aria-label="Sections"><a href="#top" class="on" aria-label="Home"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></a><a href="#plan" aria-label="Plan"><svg viewBox="0 0 24 24"><use href="#i-sliders"/></svg></a><a href="#features" aria-label="Features"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></a><a href="#stages" aria-label="Roadmap"><svg viewBox="0 0 24 24"><use href="#i-route"/></svg></a><a href="#check" aria-label="Status"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></a></nav>
@@ -49,7 +53,7 @@
   <section class="hero">
     <div class="fl glass a"><b>92</b>Trust score</div><div class="fl glass b"><b>₹0</b>Free stack</div><div class="fl glass c"><b>4</b>Team plan</div>
     <p class="pill glass" style="--i:0"><span class="live"></span>Stage 0 is live</p>
-    <h1 style="--i:1">Tell it the goal.<br>Get the whole stack.</h1>
+    <h1 style="--i:1">Tell it the goal.<br>Get the <em>whole stack.</em></h1>
     <p class="lead" style="--i:2">StackPilot plans every step, picks tools that fit your budget and skills, and shows how safe your data is with each one.</p>
 
     <form id="goal-form" class="search glass" style="--i:3" autocomplete="off">
@@ -112,6 +116,9 @@
 <script src="js/ui.js" defer></script>
 <script src="js/app.js" defer></script>
 <script>
+(function(){const h=document.documentElement,b=document.getElementById("theme");
+b.onclick=()=>{h.classList.add("sw");const t=h.dataset.theme=="dark"?"light":"dark";h.dataset.theme=t;try{localStorage.setItem("sp-theme",t)}catch(e){}document.querySelector("meta[name=theme-color]").content=t=="dark"?"#0a0a0c":"#f5f5f7";setTimeout(()=>h.classList.remove("sw"),600)};
+if(matchMedia("(hover:hover)").matches)document.addEventListener("pointermove",e=>{const t=e.target.closest&&e.target.closest(".tile");document.querySelectorAll(".tile").forEach(x=>{if(x!==t){x.style.removeProperty("--rx");x.style.removeProperty("--ry")}});if(!t)return;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty("--ry",x*9+"deg");t.style.setProperty("--rx",-y*9+"deg")});})();
 window.addEventListener("load",()=>{const L=[...document.querySelectorAll(".links a,.dock a")],S=["plan","features","stages","check"].map(i=>document.getElementById(i));
 const on=id=>L.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+id));
 const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&on(e.target.id)),{rootMargin:"-45% 0px -50% 0px"});S.forEach(x=>o.observe(x));
