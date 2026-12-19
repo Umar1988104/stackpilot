@@ -56,6 +56,13 @@ window.SP = window.SP || {};
     if ((m = low.match(/\b(?:team|group) of (\d+)/) || low.match(/\b(\d+)\s*(?:people|members|friends|students|of us|person team)/) || low.match(/\bwe are (\d+)/))) team = +m[1];
     else if (/\b(solo|alone|myself|by myself|just me)\b/.test(low)) team = 1;
 
+    const mix = [];
+    low.replace(/(\d+)\s*(beginner|intermediate|expert|experienced|advanced|professional|novice|newbie)s?/g, (_, n, l) => {
+      const lv = /begin|novice|newbie/.test(l) ? "beginner" : /inter/.test(l) ? "intermediate" : "expert";
+      for (let i = 0; i < Math.min(+n, 8); i++) mix.push(lv);
+    });
+    if (mix.length && (!team || team < mix.length)) team = mix.length;
+    while (mix.length && team && mix.length < team) mix.push("beginner");
     const skill = /beginner|newbie|novice|noob|no experience|first time|never (used|coded|done)/.test(low) ? "beginner"
       : /intermediate|some experience/.test(low) ? "intermediate"
       : /\b(expert|advanced|experienced|professional)\b/.test(low) ? "expert" : null;
@@ -90,7 +97,7 @@ window.SP = window.SP || {};
     const sum = chosen.reduce((a, x) => a + x.s, 0);
     const goals = chosen.map(x => ({ id: x.d.f.id, name: x.d.f.name, share: x.s / sum }));
     const cats = [...new Set(chosen.flatMap(x => x.d.f.steps.map(s => s.category)))];
-    return { text, goals, cats, budget, team, skill, urgency, privacy, offline, platform: pl ? pl[1] : null, platformName: pl ? pl[2] : null, fixes, confident: goals.length > 0 && goals[0].share >= 0.5 };
+    return { text, goals, cats, budget, team, mix: mix.length ? mix.slice(0, 8) : null, skill, urgency, privacy, offline, platform: pl ? pl[1] : null, platformName: pl ? pl[2] : null, fixes, confident: goals.length > 0 && goals[0].share >= 0.5 };
   }
 
   let ix = null, loading = null;

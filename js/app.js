@@ -8,12 +8,14 @@
   const EMPTY = '<p class="note">Nothing planned yet. Describe a goal in the search bar, or try one of these:</p><div class="row">' + EX.map(x => `<button type="button" class="chip" data-ex="${x}">${x}</button>`).join("") + "</div>";
   $("plan-body").innerHTML = EMPTY;
   const sync = () => { range.style.setProperty("--p", range.value / 30 + "%"); $("budget-out").textContent = budgetSet ? inr(range.value) + " / month" : "Not set"; };
-  async function build() {
-    if (!last || !last.goals.length) { $("plan-body").innerHTML = EMPTY; window.SP.ui.showRecs({ goals: [] }); return; }
+  async function build(fresh) {
+    if (!last || !last.goals.length) { $("plan-body").innerHTML = EMPTY; window.SP.ui.showRecs({ goals: [] }); window.SP.state = { plans: [] }; if (window.SP.team) window.SP.team.onPlan(null); return; }
     const { tools, flows } = await window.SP.ui.data();
     const budget = budgetSet ? +range.value : last.budget;
     const ctx = { budget, skill: last.skill, urgency: last.urgency, privacy: last.privacy, offline: last.offline, platform: last.platform, platName: last.platformName };
-    $("plan-body").innerHTML = last.goals.map(g => { const f = flows.find(x => x.id === g.id); return window.SP.flowchart.render(window.SP.genetic.plan(f, tools, ctx), f); }).join("");
+    const plans = last.goals.map(g => { const f = flows.find(x => x.id === g.id); return { flow: f, res: window.SP.genetic.plan(f, tools, ctx) }; });
+    $("plan-body").innerHTML = plans.map(p => window.SP.flowchart.render(p.res, p.flow)).join("");
+    window.SP.state = { plans }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
     window.SP.ui.showRecs(Object.assign({}, last, { budget }));
   }
   let tmr; range.addEventListener("input", () => { budgetSet = true; sync(); clearTimeout(tmr); tmr = setTimeout(build, 60); });
@@ -44,7 +46,7 @@
     budgetSet = r.budget != null; if (budgetSet) range.value = Math.min(3000, Math.round(r.budget / 100) * 100); sync();
     $("goal-echo").textContent = "“" + text.slice(0, 60) + "”";
     $("goal-note").textContent = "Understood. Your toolchain and ranked tools are right below.";
-    build();
+    build(true);
     $("und-apply").disabled = !r.goals.length;
     const u = $("understood"); u.hidden = false; u.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -66,7 +68,7 @@
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 5 ? "done" : i === 5 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 6 ? "done" : i === 6 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [

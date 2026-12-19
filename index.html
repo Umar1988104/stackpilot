@@ -102,6 +102,13 @@
   <div id="plan-body"></div>
 </section>
 
+<section id="team" class="card">
+  <header class="rhd"><div><h2>Team mode</h2><p class="note">Add your team and the planner splits the work. Each task goes to the person whose skill level fits its tool, and the workload stays fair.</p></div><span class="badge">Draft data</span></header>
+  <div class="lib-bar"><label class="tog">Team size <input id="team-n" type="number" min="1" max="8" value="3"></label><button type="button" class="btn dark" id="team-run">Split the work</button></div>
+  <div id="team-people" class="people"></div>
+  <div id="team-out"></div>
+</section>
+
 <section id="recs" class="card" hidden>
   <header class="rhd"><div><h2>Ranked tools for each step</h2><p class="note">Scored by fuzzy rules using only what the draft catalog knows: skill level, pricing type and platforms. Trust scores and real pros and cons arrive when tools are verified.</p></div><span class="badge">Draft data</span></header>
   <div id="recs-body"></div>
@@ -174,6 +181,7 @@
 <script src="js/flowchart.js" defer></script>
 <script src="js/ui.js" defer></script>
 <script src="js/doctor.js" defer></script>
+<script src="js/team.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

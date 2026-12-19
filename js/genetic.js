@@ -69,5 +69,39 @@ window.SP = window.SP || {};
       params: { pop: POP, gen: GEN }
     };
   }
-  window.SP.genetic = { ready: true, plan, compat };
+
+  // Stage 6: second genetic algorithm. Assigns every task (a step with its chosen tool) to a person.
+  const SK = ["beginner", "intermediate", "expert"];
+  function assign(tasks, people) {
+    const T = tasks.length, P = people.length;
+    const any = people.some(p => p.strengths.length);
+    // How well person p can handle task t: level vs the tool's skill level, plus a bonus for a stated strength
+    const lvl = tasks.map(t => people.map(p => { const d = SK.indexOf(p.level) - SK.indexOf(t.tool.skill); return d >= 0 ? 1 : d === -1 ? .4 : .1; }));
+    const sc = tasks.map((t, i) => people.map((p, j) => any ? .7 * lvl[i][j] + .3 * (p.strengths.includes(t.category) ? 1 : 0) : lvl[i][j]));
+    const eff = tasks.map(t => 1 + .5 * SK.indexOf(t.tool.skill));      // harder tools take more effort
+    function ev(ch) {
+      let m = 0; const load = Array(P).fill(0);
+      ch.forEach((p, i) => { m += sc[i][p]; load[p] += eff[i]; });
+      m /= T; const mean = load.reduce((a, b) => a + b, 0) / P;
+      const sd = Math.sqrt(load.reduce((s, x) => s + (x - mean) * (x - mean), 0) / P);
+      const bal = P > 1 ? Math.max(0, 1 - sd / mean) : 1, idle = T >= P ? load.filter(x => x === 0).length / P : 0;
+      return { f: .6 * m + .4 * bal - .2 * idle, m, bal, load };
+    }
+    const rnd = mulberry(hash(JSON.stringify(tasks.map(t => t.tool.id + t.category)) + JSON.stringify(people))), POP = 60, GEN = 60, history = [];
+    let pop = Array.from({ length: POP }, () => tasks.map(() => Math.floor(rnd() * P))), scored;
+    for (let g = 0; g <= GEN; g++) {
+      scored = pop.map(ch => ({ ch, e: ev(ch) })).sort((a, b) => b.e.f - a.e.f);
+      history.push({ gen: g, best: scored[0].e.f });
+      if (g === GEN) break;
+      const pick = () => { let b = null; for (let k = 0; k < 3; k++) { const x = scored[Math.floor(rnd() * POP)]; if (!b || x.e.f > b.e.f) b = x; } return b.ch; };
+      const next = scored.slice(0, 2).map(x => x.ch);
+      while (next.length < POP) { const a = pick(), b = pick(); next.push(a.map((v, i) => { const w = rnd() < .5 ? v : b[i]; return rnd() < .1 ? Math.floor(rnd() * P) : w; })); }
+      pop = next;
+    }
+    const best = scored[0];
+    const space = Math.pow(P, T); let exact = null;
+    if (space <= 300000) { const ch = tasks.map(() => 0); exact = -1; for (let x = 0; x < space; x++) { exact = Math.max(exact, ev(ch).f); for (let i = 0; i < T; i++) { if (++ch[i] < P) break; ch[i] = 0; } } }
+    return { assignment: best.ch, fitness: best.e.f, match: best.e.m, balance: best.e.bal, load: best.e.load, lvl: best.ch.map((p, i) => lvl[i][p]), history, space, exact, params: { pop: POP, gen: GEN } };
+  }
+  window.SP.genetic = { ready: true, plan, compat, assign };
 })();
