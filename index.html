@@ -40,7 +40,7 @@
   <a class="logo" href="#top" aria-label="StackPilot"><svg class="i"><use href="#plane"/></svg></a>
   <nav>
     <a href="#top" class="on"><svg class="i"><use href="#home"/></svg>Home</a>
-    <a href="#features"><svg class="i"><use href="#explore"/></svg>Explore</a>
+    <a href="#library"><svg class="i"><use href="#explore"/></svg>Explore</a>
     <a href="#plan"><svg class="i"><use href="#compare"/></svg>Compare</a>
     <a href="#stages"><svg class="i"><use href="#saved"/></svg>Roadmap</a>
     <a href="#status"><svg class="i"><use href="#users"/></svg>Status</a>
@@ -68,7 +68,7 @@
     <p class="tag">Plan • Build • Grow <i></i></p>
     <h1>StackPilot<br>Your AI Tool<br><span>Navigator<svg viewBox="0 0 260 18" preserveAspectRatio="none"><path d="M2 12c40-8 80-9 120-4s90 3 136-4M30 15c50-4 120-5 190-1"/></svg></span></h1>
     <p class="sub">Plan the perfect toolchain, compare options, and build smarter, all in one place.</p>
-    <div class="cta"><a class="btn dark" href="#plan">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#features"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
+    <div class="cta"><a class="btn dark" href="#plan">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#library"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
     <p class="note" id="goal-note" role="status">Type a goal in the search bar, for example: Website for my coaching center with ₹0</p>
   </div>
 
@@ -113,8 +113,24 @@
   </div>
 </section>
 
+<section id="library">
+  <p class="tag">Tool library</p>
+  <h2 class="big">Browse the <span>catalog</span></h2>
+  <p class="note">Draft catalog: names, links and categories only. Prices and trust scores are added in verified batches, each with a source and a date.</p>
+  <div class="lib-bar">
+    <input id="lib-q" type="search" placeholder="Search tools or tasks, e.g. poster" aria-label="Search tools">
+    <select id="lib-skill" aria-label="Skill level"><option value="">Any skill level</option><option value="beginner">Beginner only</option><option value="intermediate">Up to intermediate</option><option value="expert">All levels</option></select>
+    <select id="lib-plat" aria-label="Platform"><option value="">Any platform</option><option value="web">Web</option><option value="win">Windows</option><option value="mac">macOS</option><option value="lin">Linux</option><option value="and">Android</option><option value="ios">iOS</option></select>
+    <label class="tog"><input id="lib-free" type="checkbox"> Free to start</label>
+    <button type="button" id="lib-clear" class="ghost">Clear</button>
+  </div>
+  <div class="row" id="tpl"></div><div class="row" id="catchips"></div>
+  <p class="note" id="lib-count" role="status"></p>
+  <div class="tgrid" id="tgrid"></div>
+</section>
+
 <section id="stages" class="card"><h2>Roadmap</h2><ol id="stage-list" class="chips"></ol></section>
-<section id="status" class="card"><h2>Stage 0 self-check</h2><ul id="health" class="health"></ul><p class="note" id="version-line"></p></section>
+<section id="status" class="card"><h2>Self-check</h2><ul id="health" class="health"></ul><p class="note" id="version-line"></p></section>
 </main>
 <footer>Tool information is based on public policies, with a source and a date. It is guidance, not a guarantee.</footer>
 </div>

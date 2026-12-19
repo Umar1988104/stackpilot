@@ -48,13 +48,13 @@
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i ? "" : "now"}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 1 ? "done" : i === 1 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [
     ["App shell loaded", async () => ({ ok: true, d: "Page and styles are running" })],
     ["Engine modules present", async () => { const m = ["parser","fuzzy","genetic","neural","flowchart","ui"].filter(n => !(window.SP && window.SP[n])); return { ok: !m.length, d: m.length ? "Missing: " + m.join(", ") : "6 of 6 modules" }; }],
-    ["Catalog and flow files reachable", async () => { const a = await (await fetch("data/tools.json")).json(), b = await (await fetch("data/flows.json")).json(); return { ok: Array.isArray(a.tools) && Array.isArray(b.flows), d: a.tools.length + " tools, " + b.flows.length + " templates (Stage 1 fills these)" }; }],
+    ["Catalog and flow files reachable", async () => { const a = await (await fetch("data/tools.json")).json(), b = await (await fetch("data/flows.json")).json(); return { ok: Array.isArray(a.tools) && Array.isArray(b.flows), d: a.tools.length + " tools, " + b.flows.length + " templates" }; }],
     ["Offline cache active", async () => { if (!("serviceWorker" in navigator)) return { ok: false, d: "Not supported in this browser" }; const r = await navigator.serviceWorker.ready; return { ok: !!r.active, d: "Works offline after this load" }; }]
   ];
   $("health").innerHTML = checks.map((c, i) => `<li id="c${i}"><span class="mark">…</span><span>${c[0]}<small>Checking</small></span></li>`).join("");

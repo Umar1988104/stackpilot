@@ -1,5 +1,185 @@
 {
-  "schemaVersion": 1,
-  "note": "Stage 1 adds goal templates (website, app, poster, presentation, video, research).",
-  "flows": []
+ "schemaVersion": 1,
+ "flows": [
+  {
+   "id": "website",
+   "name": "Website",
+   "keywords": [
+    "website",
+    "landing page",
+    "portfolio"
+   ],
+   "steps": [
+    {
+     "name": "Plan",
+     "category": "writing"
+    },
+    {
+     "name": "Design",
+     "category": "design"
+    },
+    {
+     "name": "Write",
+     "category": "writing"
+    },
+    {
+     "name": "Build",
+     "category": "coding"
+    },
+    {
+     "name": "Host",
+     "category": "hosting"
+    },
+    {
+     "name": "Announce",
+     "category": "design"
+    }
+   ]
+  },
+  {
+   "id": "app",
+   "name": "Mobile or web app",
+   "keywords": [
+    "app",
+    "prototype",
+    "mvp"
+   ],
+   "steps": [
+    {
+     "name": "Plan",
+     "category": "writing"
+    },
+    {
+     "name": "Design",
+     "category": "design"
+    },
+    {
+     "name": "Build",
+     "category": "coding"
+    },
+    {
+     "name": "Automate",
+     "category": "data-automation"
+    },
+    {
+     "name": "Host",
+     "category": "hosting"
+    }
+   ]
+  },
+  {
+   "id": "poster",
+   "name": "Poster or social post",
+   "keywords": [
+    "poster",
+    "flyer",
+    "banner",
+    "reel"
+   ],
+   "steps": [
+    {
+     "name": "Idea",
+     "category": "writing"
+    },
+    {
+     "name": "Design",
+     "category": "design"
+    },
+    {
+     "name": "Edit",
+     "category": "design"
+    },
+    {
+     "name": "Make video",
+     "category": "video-audio"
+    }
+   ]
+  },
+  {
+   "id": "presentation",
+   "name": "Presentation or pitch deck",
+   "keywords": [
+    "presentation",
+    "pitch deck",
+    "slides"
+   ],
+   "steps": [
+    {
+     "name": "Research",
+     "category": "research"
+    },
+    {
+     "name": "Outline",
+     "category": "writing"
+    },
+    {
+     "name": "Slides",
+     "category": "presentations"
+    },
+    {
+     "name": "Visuals",
+     "category": "design"
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Video or podcast",
+   "keywords": [
+    "video",
+    "podcast",
+    "youtube"
+   ],
+   "steps": [
+    {
+     "name": "Script",
+     "category": "writing"
+    },
+    {
+     "name": "Record",
+     "category": "video-audio"
+    },
+    {
+     "name": "Edit",
+     "category": "video-audio"
+    },
+    {
+     "name": "Thumbnail",
+     "category": "design"
+    }
+   ]
+  },
+  {
+   "id": "research",
+   "name": "Research project",
+   "keywords": [
+    "research",
+    "thesis",
+    "report",
+    "study"
+   ],
+   "steps": [
+    {
+     "name": "Find papers",
+     "category": "research"
+    },
+    {
+     "name": "Organize",
+     "category": "research"
+    },
+    {
+     "name": "Analyze",
+     "category": "data-automation"
+    },
+    {
+     "name": "Write",
+     "category": "writing"
+    },
+    {
+     "name": "Present",
+     "category": "presentations"
+    }
+   ]
+  }
+ ]
 }

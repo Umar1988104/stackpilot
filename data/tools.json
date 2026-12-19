@@ -1,5 +1,857 @@
 {
-  "schemaVersion": 1,
-  "note": "Stage 1 fills this catalog. Every entry needs sources and a lastVerified date.",
-  "tools": []
+ "schemaVersion": 1,
+ "schema": {
+  "draftFields": "id, name, category, tasks, description, url, platforms, skill, model, status, lastVerified",
+  "addWhenVerified": {
+   "pricing": {
+    "free": "limits of the free tier",
+    "paidInr": 0,
+    "paidUsd": 0
+   },
+   "pros": [],
+   "cons": [],
+   "formats": {
+    "exports": [],
+    "imports": []
+   },
+   "dataSafety": {
+    "trainsOnUserData": "yes|no|optional|unknown",
+    "retention": "",
+    "hostingRegion": "",
+    "privacyControls": ""
+   },
+   "trustScore": "0-100 or null",
+   "sources": [
+    "url"
+   ],
+   "lastVerified": "YYYY-MM-DD",
+   "status": "verified"
+  },
+  "rule": "A tool becomes verified only when every claim has a source link and a date. Until then no price or trust score is shown."
+ },
+ "tools": [
+  {
+   "id": "canva",
+   "name": "Canva",
+   "category": "design",
+   "tasks": [
+    "poster",
+    "social post",
+    "logo",
+    "flyer"
+   ],
+   "description": "Drag-and-drop design for posters, social posts and simple branding.",
+   "url": "https://www.canva.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "figma",
+   "name": "Figma",
+   "category": "design",
+   "tasks": [
+    "ui design",
+    "prototype",
+    "wireframe"
+   ],
+   "description": "Collaborative interface design and prototyping in the browser.",
+   "url": "https://www.figma.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "penpot",
+   "name": "Penpot",
+   "category": "design",
+   "tasks": [
+    "ui design",
+    "prototype",
+    "wireframe"
+   ],
+   "description": "Open-source design and prototyping tool you can also self-host.",
+   "url": "https://penpot.app",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "gimp",
+   "name": "GIMP",
+   "category": "design",
+   "tasks": [
+    "photo editing",
+    "image retouching"
+   ],
+   "description": "Open-source image editor for photo retouching and composition.",
+   "url": "https://www.gimp.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "inkscape",
+   "name": "Inkscape",
+   "category": "design",
+   "tasks": [
+    "vector graphics",
+    "logo",
+    "illustration"
+   ],
+   "description": "Open-source vector graphics editor for logos and illustrations.",
+   "url": "https://inkscape.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "gdocs",
+   "name": "Google Docs",
+   "category": "writing",
+   "tasks": [
+    "documents",
+    "collaboration",
+    "notes"
+   ],
+   "description": "Browser-based word processor with real-time collaboration.",
+   "url": "https://docs.google.com",
+   "platforms": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "notion",
+   "name": "Notion",
+   "category": "writing",
+   "tasks": [
+    "notes",
+    "wiki",
+    "planning",
+    "tasks"
+   ],
+   "description": "Workspace for notes, documents, wikis and light project tracking.",
+   "url": "https://www.notion.so",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "grammarly",
+   "name": "Grammarly",
+   "category": "writing",
+   "tasks": [
+    "proofreading",
+    "grammar",
+    "tone"
+   ],
+   "description": "Writing assistant that checks grammar, spelling and tone.",
+   "url": "https://www.grammarly.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "lowriter",
+   "name": "LibreOffice Writer",
+   "category": "writing",
+   "tasks": [
+    "documents",
+    "reports",
+    "offline"
+   ],
+   "description": "Open-source word processor that works fully offline.",
+   "url": "https://www.libreoffice.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "beginner",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "obsidian",
+   "name": "Obsidian",
+   "category": "writing",
+   "tasks": [
+    "notes",
+    "knowledge base",
+    "markdown"
+   ],
+   "description": "Markdown note-taking app that stores notes as local files.",
+   "url": "https://obsidian.md",
+   "platforms": [
+    "win",
+    "mac",
+    "lin",
+    "and",
+    "ios"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "vscode",
+   "name": "Visual Studio Code",
+   "category": "coding",
+   "tasks": [
+    "code editor",
+    "web development",
+    "debugging"
+   ],
+   "description": "Free, extensible code editor from Microsoft.",
+   "url": "https://code.visualstudio.com",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "cursor",
+   "name": "Cursor",
+   "category": "coding",
+   "tasks": [
+    "ai coding",
+    "code editor",
+    "refactoring"
+   ],
+   "description": "AI-assisted code editor built on the VS Code base.",
+   "url": "https://www.cursor.com",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "replit",
+   "name": "Replit",
+   "category": "coding",
+   "tasks": [
+    "online ide",
+    "prototype",
+    "learn coding"
+   ],
+   "description": "Browser-based coding environment with instant hosting for small projects.",
+   "url": "https://replit.com",
+   "platforms": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "github",
+   "name": "GitHub",
+   "category": "coding",
+   "tasks": [
+    "version control",
+    "collaboration",
+    "code hosting"
+   ],
+   "description": "Hosts Git repositories with issues, pull requests and automation.",
+   "url": "https://github.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "lin",
+    "and",
+    "ios"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "warp",
+   "name": "Warp",
+   "category": "coding",
+   "tasks": [
+    "terminal",
+    "command line"
+   ],
+   "description": "A modern terminal with command suggestions and shared workflows.",
+   "url": "https://www.warp.dev",
+   "platforms": [
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "gamma",
+   "name": "Gamma",
+   "category": "presentations",
+   "tasks": [
+    "pitch deck",
+    "slides",
+    "ai slides"
+   ],
+   "description": "Generates presentations and web pages from a short prompt.",
+   "url": "https://gamma.app",
+   "platforms": [
+    "web"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "gslides",
+   "name": "Google Slides",
+   "category": "presentations",
+   "tasks": [
+    "slides",
+    "collaboration"
+   ],
+   "description": "Browser-based slides with real-time collaboration.",
+   "url": "https://slides.google.com",
+   "platforms": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "slidev",
+   "name": "Slidev",
+   "category": "presentations",
+   "tasks": [
+    "developer slides",
+    "markdown slides"
+   ],
+   "description": "Open-source slides written in Markdown, made for developers.",
+   "url": "https://sli.dev",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "expert",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "pitch",
+   "name": "Pitch",
+   "category": "presentations",
+   "tasks": [
+    "pitch deck",
+    "team slides"
+   ],
+   "description": "Collaborative presentation tool with templates for startups.",
+   "url": "https://pitch.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "loimpress",
+   "name": "LibreOffice Impress",
+   "category": "presentations",
+   "tasks": [
+    "slides",
+    "offline"
+   ],
+   "description": "Open-source presentation software that works offline.",
+   "url": "https://www.libreoffice.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "beginner",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "resolve",
+   "name": "DaVinci Resolve",
+   "category": "video-audio",
+   "tasks": [
+    "video editing",
+    "color grading",
+    "audio"
+   ],
+   "description": "Professional video editor with a free version.",
+   "url": "https://www.blackmagicdesign.com/products/davinciresolve",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "expert",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "capcut",
+   "name": "CapCut",
+   "category": "video-audio",
+   "tasks": [
+    "short video",
+    "reels",
+    "captions"
+   ],
+   "description": "Easy video editor focused on short-form social video.",
+   "url": "https://www.capcut.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "obs",
+   "name": "OBS Studio",
+   "category": "video-audio",
+   "tasks": [
+    "screen recording",
+    "live streaming"
+   ],
+   "description": "Open-source software for recording and live streaming.",
+   "url": "https://obsproject.com",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "audacity",
+   "name": "Audacity",
+   "category": "video-audio",
+   "tasks": [
+    "audio editing",
+    "podcast",
+    "recording"
+   ],
+   "description": "Open-source multi-track audio editor and recorder.",
+   "url": "https://www.audacityteam.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "beginner",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "kdenlive",
+   "name": "Kdenlive",
+   "category": "video-audio",
+   "tasks": [
+    "video editing"
+   ],
+   "description": "Open-source video editor with multi-track timelines.",
+   "url": "https://kdenlive.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity",
+   "category": "research",
+   "tasks": [
+    "search",
+    "summaries",
+    "citations"
+   ],
+   "description": "AI search that answers questions and shows its sources.",
+   "url": "https://www.perplexity.ai",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "notebooklm",
+   "name": "NotebookLM",
+   "category": "research",
+   "tasks": [
+    "document q&a",
+    "summaries",
+    "study"
+   ],
+   "description": "Lets you ask questions about documents you upload.",
+   "url": "https://notebooklm.google.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "zotero",
+   "name": "Zotero",
+   "category": "research",
+   "tasks": [
+    "references",
+    "citations",
+    "pdf library"
+   ],
+   "description": "Open-source reference manager for papers and citations.",
+   "url": "https://www.zotero.org",
+   "platforms": [
+    "win",
+    "mac",
+    "lin"
+   ],
+   "skill": "beginner",
+   "model": "open-source",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "scholar",
+   "name": "Google Scholar",
+   "category": "research",
+   "tasks": [
+    "papers",
+    "citations",
+    "literature search"
+   ],
+   "description": "Search engine for academic papers and citations.",
+   "url": "https://scholar.google.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "beginner",
+   "model": "free",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "elicit",
+   "name": "Elicit",
+   "category": "research",
+   "tasks": [
+    "literature review",
+    "paper summaries"
+   ],
+   "description": "AI assistant for finding and summarizing research papers.",
+   "url": "https://elicit.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "gsheets",
+   "name": "Google Sheets",
+   "category": "data-automation",
+   "tasks": [
+    "spreadsheets",
+    "analysis",
+    "charts"
+   ],
+   "description": "Browser-based spreadsheets with sharing and charts.",
+   "url": "https://sheets.google.com",
+   "platforms": [
+    "web",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "airtable",
+   "name": "Airtable",
+   "category": "data-automation",
+   "tasks": [
+    "database",
+    "tracking",
+    "forms"
+   ],
+   "description": "Spreadsheet-style database with forms and views.",
+   "url": "https://www.airtable.com",
+   "platforms": [
+    "web",
+    "win",
+    "mac",
+    "and",
+    "ios"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "zapier",
+   "name": "Zapier",
+   "category": "data-automation",
+   "tasks": [
+    "automation",
+    "integrations"
+   ],
+   "description": "Connects web apps so tasks in one trigger actions in another.",
+   "url": "https://zapier.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "beginner",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "n8n",
+   "name": "n8n",
+   "category": "data-automation",
+   "tasks": [
+    "automation",
+    "workflows",
+    "self-hosting"
+   ],
+   "description": "Workflow automation you can self-host or run in the cloud.",
+   "url": "https://n8n.io",
+   "platforms": [
+    "web",
+    "lin"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "make",
+   "name": "Make",
+   "category": "data-automation",
+   "tasks": [
+    "automation",
+    "visual workflows"
+   ],
+   "description": "Visual builder for automating workflows between apps.",
+   "url": "https://www.make.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "ghpages",
+   "name": "GitHub Pages",
+   "category": "hosting",
+   "tasks": [
+    "static site",
+    "portfolio",
+    "docs"
+   ],
+   "description": "Free hosting for static websites straight from a repository.",
+   "url": "https://pages.github.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "free",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "netlify",
+   "name": "Netlify",
+   "category": "hosting",
+   "tasks": [
+    "static site",
+    "deploy",
+    "forms"
+   ],
+   "description": "Deploys sites from a repository with previews and forms.",
+   "url": "https://www.netlify.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "vercel",
+   "name": "Vercel",
+   "category": "hosting",
+   "tasks": [
+    "web app",
+    "deploy",
+    "frontend"
+   ],
+   "description": "Deploys frontend and full-stack web apps from Git.",
+   "url": "https://vercel.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "cfpages",
+   "name": "Cloudflare Pages",
+   "category": "hosting",
+   "tasks": [
+    "static site",
+    "deploy"
+   ],
+   "description": "Hosts static and full-stack sites on Cloudflare's network.",
+   "url": "https://pages.cloudflare.com",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  },
+  {
+   "id": "firebase",
+   "name": "Firebase Hosting",
+   "category": "hosting",
+   "tasks": [
+    "web app",
+    "deploy",
+    "backend"
+   ],
+   "description": "Google's hosting for web apps, alongside its backend services.",
+   "url": "https://firebase.google.com/products/hosting",
+   "platforms": [
+    "web"
+   ],
+   "skill": "intermediate",
+   "model": "freemium",
+   "status": "draft",
+   "lastVerified": null
+  }
+ ]
 }
