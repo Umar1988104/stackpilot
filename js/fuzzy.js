@@ -50,7 +50,7 @@ window.SP = window.SP || {};
   const label = s => s >= 70 ? "Strong fit" : s >= 45 ? "Okay fit" : "Poor fit";
 
   // Score one tool. Weighted average of rule outputs (zero-order Sugeno), and keep every rule that fired.
-  function score(tool, ctxIn) {
+  function score(tool, ctxIn, opt) {
     const c = context(ctxIn), a = attrs(tool);
     let num = 0, den = 0; const fired = [];
     RULES.forEach(r => {
@@ -58,9 +58,13 @@ window.SP = window.SP || {};
       num += w * r[2]; den += w;
       if (r[0] !== "base") fired.push({ id: r[0], text: typeof r[1] === "function" ? r[1](c) : r[1], z: r[2], w: Math.round(w * 100) / 100 });
     });
-    const s = Math.round(100 * num / den);
+    const base = Math.round(100 * num / den);
+    // Stage 7: blend in what the neural network learned from your feedback (capped, and zero until you give feedback)
+    const learned = !(opt && opt.noLearn) && window.SP.neural && window.SP.neural.ready ? window.SP.neural.adjust(tool, ctxIn, base).delta : 0;
+    const s = Math.max(0, Math.min(100, base + learned));
+    if (learned) fired.push({ id: "learned", text: learned > 0 ? `Your earlier feedback raised this by ${learned} points` : `Your earlier feedback lowered this by ${-learned} points`, z: learned > 0 ? .8 : .2, w: 2 });
     fired.sort((p, q) => q.w - p.w);
-    return { tool, score: s, label: label(s), fired,
+    return { tool, score: s, base, learned, label: label(s), fired,
       pros: fired.filter(f => f.z >= .6).map(f => f.text), cons: fired.filter(f => f.z <= .35).map(f => f.text) };
   }
   function rank(tools, category, ctx, n) {

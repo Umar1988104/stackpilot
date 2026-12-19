@@ -1,5 +1,5 @@
 // Bump VERSION on every release so installed apps pick up the new files.
-const VERSION = "0.8.0";
+const VERSION = "0.9.0";
 const CACHE = "stackpilot-" + VERSION;
 const SHELL = [
   "./", "index.html", "manifest.json", "css/styles.css",

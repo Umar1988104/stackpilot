@@ -54,25 +54,53 @@ window.SP.ui = { ready: true };
     chips(); render();
   };
   const loadP = Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(([a, b]) => {
-    tools = a.tools; flows = b.flows; bind(); chips(); render();
+    tools = a.tools; flows = b.flows; window.SP.neural.init(tools, flows); bind(); chips(); render(); renderLearn();
   }).catch(() => { $("lib-count").textContent = "Could not load the catalog. Check that data/tools.json is uploaded."; });
 
   // Stage 3: ranked tools for each step of the detected goal(s)
-  const card = (x, k) => `<article class="rc"><div class="rh"><span class="rank">${k + 1}</span><h5>${esc(x.tool.name)}</h5><span class="fit ${x.label.split(" ")[0].toLowerCase()}">${x.label} ${x.score}</span></div>
+  const card = (x, k, gid) => `<article class="rc"><div class="rh"><span class="rank">${k + 1}</span><h5>${esc(x.tool.name)}</h5><span class="fit ${x.label.split(" ")[0].toLowerCase()}">${x.label} ${x.score}</span></div>
     <div class="meter"><i style="width:${x.score}%"></i></div>${window.SP.trust.badge(x.tool)}
     <ul class="why">${x.pros.slice(0, 2).map(p => `<li class="p">${esc(p)}</li>`).join("")}${x.cons.slice(0, 2).map(p => `<li class="c">${esc(p)}</li>`).join("")}${x.pros.length + x.cons.length ? "" : '<li class="n">No strong signals, so ranked by the basics</li>'}</ul>
-    <details><summary>Rules that fired</summary><ol>${x.fired.map(f => `<li>${esc(f.text)} <small>strength ${f.w}</small></li>`).join("") || "<li>None. Only the default rule applied.</li>"}</ol></details>
+    <div class="fb"><span>Did it work?</span><button type="button" class="chip sm${window.SP.neural.vote(x.tool.id, gid) === 1 ? " on" : ""}" data-fb="1" data-tid="${x.tool.id}" data-goal="${gid}" data-base="${x.base}">Worked</button><button type="button" class="chip sm${window.SP.neural.vote(x.tool.id, gid) === 0 ? " on bad" : ""}" data-fb="0" data-tid="${x.tool.id}" data-goal="${gid}" data-base="${x.base}">Didn't work</button></div>
+    <details><summary>Rules that fired</summary><ol>${x.fired.map(f => `<li>${esc(f.text)}${f.id === "learned" ? "" : ` <small>strength ${f.w}</small>`}</li>`).join("") || "<li>None. Only the default rule applied.</li>"}</ol></details>
     <a href="${esc(x.tool.url)}" target="_blank" rel="noopener noreferrer">Visit site</a></article>`;
+  const ctxBy = {};
   window.SP.ui.data = () => loadP.then(() => ({ tools, flows }));
   window.SP.ui.showRecs = async r => {
     await loadP; const box = $("recs");
     if (!r.goals.length) { box.hidden = true; return; }
     const ctx = { budget: r.budget, skill: r.skill, urgency: r.urgency, privacy: r.privacy, offline: r.offline, platform: r.platform, platName: r.platformName };
     $("recs-body").innerHTML = r.goals.map(g => {
-      const f = flows.find(x => x.id === g.id);
+      const f = flows.find(x => x.id === g.id), gctx = Object.assign({}, ctx, { goal: g.id }); ctxBy[g.id] = gctx;
       return `<h3 class="gh">${esc(f.name)}</h3>` + f.steps.map((s, i) =>
-        `<div class="rstep"><h4><span>${i + 1}</span>${esc(s.name)}<small>${CATS[s.category]}</small></h4><div class="rgrid">${window.SP.fuzzy.rank(tools, s.category, ctx, 3).map(card).join("")}</div></div>`).join("");
+        `<div class="rstep"><h4><span>${i + 1}</span>${esc(s.name)}<small>${CATS[s.category]}</small></h4><div class="rgrid">${window.SP.fuzzy.rank(tools, s.category, gctx, 3).map((x, k) => card(x, k, g.id)).join("")}</div></div>`).join("");
     }).join("");
     box.hidden = false;
   };
+
+  // Stage 7: feedback taps and the "what it has learned" panel
+  function renderLearn() {
+    const s = window.SP.neural.stats(), nm = id => (tools.find(t => t.id === id) || { name: id }).name, gn = id => (flows.find(f => f.id === id) || { name: id }).name;
+    $("learn-body").innerHTML = `<div class="row sumrow"><span class="uc main">${s.n} tap${s.n === 1 ? "" : "s"}</span><span class="uc">Learning confidence: ${s.label}</span><span class="uc">Worked ${s.worked}</span><span class="uc">Didn't work ${s.failed}</span><span class="uc">Never moves a score more than ${s.max} points</span></div>
+      <div class="meter"><i style="width:${Math.round(s.conf * 100)}%"></i></div>
+      ${s.recent.length ? `<ul class="warns lrn">${s.recent.map(b => `<li>${esc(nm(b.tid))} for ${esc(gn(b.goal))}: ${b.y ? "worked" : "did not work"}</li>`).join("")}</ul>` : '<p class="note">No feedback yet. Tap "Worked" or "Didn\'t work" on a ranked tool above and the scores start to adapt.</p>'}
+      <p class="note">It was pre-trained on ${s.pre.n.toLocaleString("en-IN")} made-up examples so it starts neutral (average error ${s.pre.err < .1 ? "under 0.1" : s.pre.err} points against the rules). It learns on this device only, so it is weak until you give it many taps. Clearing your browser data erases it, so download a backup.</p>`;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-fb]"); if (!b) return;
+    const tool = tools.find(t => t.id === b.dataset.tid); if (!tool) return;
+    window.SP.neural.feedback(tool, ctxBy[b.dataset.goal] || { goal: b.dataset.goal }, +b.dataset.base, b.dataset.fb === "1");
+    document.dispatchEvent(new CustomEvent("sp:learned"));
+  });
+  document.addEventListener("sp:learned", renderLearn);
+  $("ln-export").addEventListener("click", () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([window.SP.neural.exportJSON()], { type: "application/json" }));
+    a.download = "stackpilot-learning.json"; a.click(); URL.revokeObjectURL(a.href);
+  });
+  $("ln-import").addEventListener("change", e => {
+    const f = e.target.files[0]; if (!f) return;
+    f.text().then(t => { $("ln-msg").textContent = window.SP.neural.importJSON(t) ? "Loaded your saved learning." : "That file does not match this version of the catalog."; document.dispatchEvent(new CustomEvent("sp:learned")); });
+    e.target.value = "";
+  });
+  $("ln-reset").addEventListener("click", () => { window.SP.neural.reset(); $("ln-msg").textContent = "Learning reset."; document.dispatchEvent(new CustomEvent("sp:learned")); });
 })();
