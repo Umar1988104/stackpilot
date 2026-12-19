@@ -52,7 +52,25 @@ window.SP.ui = { ready: true };
     $("lib-q").value = ""; $("lib-free").checked = st.free; $("lib-skill").value = st.skill; $("lib-plat").value = st.plat;
     chips(); render();
   };
-  Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(([a, b]) => {
+  const loadP = Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(([a, b]) => {
     tools = a.tools; flows = b.flows; bind(); chips(); render();
   }).catch(() => { $("lib-count").textContent = "Could not load the catalog. Check that data/tools.json is uploaded."; });
+
+  // Stage 3: ranked tools for each step of the detected goal(s)
+  const card = (x, k) => `<article class="rc"><div class="rh"><span class="rank">${k + 1}</span><h5>${esc(x.tool.name)}</h5><span class="fit ${x.label.split(" ")[0].toLowerCase()}">${x.label} ${x.score}</span></div>
+    <div class="meter"><i style="width:${x.score}%"></i></div>
+    <ul class="why">${x.pros.slice(0, 2).map(p => `<li class="p">${esc(p)}</li>`).join("")}${x.cons.slice(0, 2).map(p => `<li class="c">${esc(p)}</li>`).join("")}${x.pros.length + x.cons.length ? "" : '<li class="n">No strong signals, so ranked by the basics</li>'}</ul>
+    <details><summary>Rules that fired</summary><ol>${x.fired.map(f => `<li>${esc(f.text)} <small>strength ${f.w}</small></li>`).join("") || "<li>None. Only the default rule applied.</li>"}</ol></details>
+    <a href="${esc(x.tool.url)}" target="_blank" rel="noopener noreferrer">Visit site</a></article>`;
+  window.SP.ui.showRecs = async r => {
+    await loadP; const box = $("recs");
+    if (!r.goals.length) { box.hidden = true; return; }
+    const ctx = { budget: r.budget, skill: r.skill, urgency: r.urgency, privacy: r.privacy, offline: r.offline, platform: r.platform, platName: r.platformName };
+    $("recs-body").innerHTML = r.goals.map(g => {
+      const f = flows.find(x => x.id === g.id);
+      return `<h3 class="gh">${esc(f.name)}</h3>` + f.steps.map((s, i) =>
+        `<div class="rstep"><h4><span>${i + 1}</span>${esc(s.name)}<small>${CATS[s.category]}</small></h4><div class="rgrid">${window.SP.fuzzy.rank(tools, s.category, ctx, 3).map(card).join("")}</div></div>`).join("");
+    }).join("");
+    box.hidden = false;
+  };
 })();

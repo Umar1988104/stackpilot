@@ -54,7 +54,8 @@
     $("und-fix").textContent = r.fixes.length ? "Fixed spelling: " + r.fixes.map(f => "“" + f[0] + "” to “" + f[1] + "”").join(", ") + "." : "";
     if (r.budget != null) { range.value = Math.min(3000, Math.round(r.budget / 100) * 100); plan(); }
     $("goal-echo").textContent = "“" + text.slice(0, 60) + "”";
-    $("goal-note").textContent = "Understood. The tool ranking itself arrives in the next stages.";
+    $("goal-note").textContent = "Understood. Ranked tools for each step are right below.";
+    window.SP.ui.showRecs(r);
     $("und-apply").disabled = !r.goals.length;
     const u = $("understood"); u.hidden = false; u.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -79,7 +80,7 @@
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 2 ? "done" : i === 2 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 3 ? "done" : i === 3 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [
