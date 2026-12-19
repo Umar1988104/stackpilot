@@ -9,7 +9,7 @@ window.SP = window.SP || {};
       const arrow = i < n - 1 ? `<span class="arw ${l.checked ? (l.score === 1 ? "ok" : "warn") : "na"}" title="${esc(l.warn.join(". "))}">${l.checked ? (l.score === 1 ? esc(l.formats.join(" / ")) + " ✓" : "⚠ handoff") : ""}</span>` : "";
       return `<div class="cn" style="--i:${i}"><small>${i + 1}. ${esc(flow.steps[i].name)}</small><b>${esc(t.name)}</b>
         <span class="fit ${f.label.split(" ")[0].toLowerCase()}">${f.label} ${f.score}</span>
-        <span class="alt">${r.alts[i].length ? "Also: " + r.alts[i].map(esc).join(", ") : ""}</span></div>${arrow}`;
+        ${window.SP.trust.badge(t)}<span class="alt">${r.alts[i].length ? "Also: " + r.alts[i].map(esc).join(", ") : ""}</span></div>${arrow}`;
     }).join("");
     const checked = r.links.filter(l => l.checked), okc = checked.filter(l => l.score === 1).length;
     const avg = Math.round(r.fits.reduce((s, f) => s + f.score, 0) / n), distinct = new Set(r.choice.map(t => t.id)).size;

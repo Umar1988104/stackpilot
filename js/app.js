@@ -66,7 +66,7 @@
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 4 ? "done" : i === 4 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 5 ? "done" : i === 5 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [

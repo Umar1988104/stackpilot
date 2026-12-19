@@ -51,8 +51,8 @@
    ],
    "skill": "beginner",
    "model": "freemium",
-   "status": "draft",
-   "lastVerified": null,
+   "status": "verified",
+   "lastVerified": "2026-12-19",
    "exports": [
     "png",
     "jpg",
@@ -67,7 +67,41 @@
     "svg",
     "pdf",
     "mp4"
-   ]
+   ],
+   "trustScore": 64,
+   "trustBreakdown": {
+    "training": 15,
+    "location": 12,
+    "retention": 12,
+    "evidence": 25
+   },
+   "dataSafety": {
+    "trainsOnUserData": "controlled by a setting",
+    "whereDataGoes": "stored with the provider",
+    "retention": "You can delete or download your data in Account Settings. The retention period was not stated on the pages reviewed.",
+    "hostingRegion": "not stated on the pages reviewed"
+   },
+   "claims": [
+    {
+     "text": "Canva says it will not use your content to improve its AI features unless that matches your Privacy Settings.",
+     "source": "https://www.canva.com/en_in/trust/privacy/",
+     "quality": "official",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "Canva Education users cannot opt in, and their content is not used to improve AI features.",
+     "source": "https://www.canva.com/en_in/trust/privacy/",
+     "quality": "official",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "Users can delete or download their data in Account Settings (Hong Kong version of the privacy page).",
+     "source": "https://www.canva.com/zh_hk/trust/privacy/",
+     "quality": "official",
+     "date": "2026-12-19"
+    }
+   ],
+   "notFound": "retention period, hosting region"
   },
   {
    "id": "figma",
@@ -251,8 +285,8 @@
    ],
    "skill": "beginner",
    "model": "freemium",
-   "status": "draft",
-   "lastVerified": null,
+   "status": "verified",
+   "lastVerified": "2026-12-19",
    "exports": [
     "md",
     "html",
@@ -264,7 +298,41 @@
     "csv",
     "html",
     "txt"
-   ]
+   ],
+   "trustScore": 87,
+   "trustBreakdown": {
+    "training": 25,
+    "location": 12,
+    "retention": 25,
+    "evidence": 25
+   },
+   "dataSafety": {
+    "trainsOnUserData": "no, by default",
+    "whereDataGoes": "stored with the provider and its AI providers",
+    "retention": "AI providers keep data for 30 days or fewer on non-Enterprise plans. Deleted content becomes unrecoverable after 30 days.",
+    "hostingRegion": "not verified from an official page"
+   },
+   "claims": [
+    {
+     "text": "By default, neither Notion nor its AI providers use your data to train any models.",
+     "source": "https://www.notion.com/help/notion-ai-security-practices",
+     "quality": "official",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "On non-Enterprise plans, AI providers retain your data for 30 days or fewer. Enterprise workspaces use zero retention by default.",
+     "source": "https://www.notion.com/en-gb/help/notion-ai-security-practices",
+     "quality": "official",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "After 30 days, deleted content is unrecoverable and moves to permanent deletion (Japanese-locale copy of the same help page).",
+     "source": "https://www.notion.com/ja-jp/help/notion-ai-security-practices",
+     "quality": "official",
+     "date": "2026-12-19"
+    }
+   ],
+   "notFound": "hosting region (only a third-party listing says US)"
   },
   {
    "id": "grammarly",
@@ -314,8 +382,8 @@
    ],
    "skill": "beginner",
    "model": "open-source",
-   "status": "draft",
-   "lastVerified": null,
+   "status": "verified",
+   "lastVerified": "2026-12-19",
    "exports": [
     "docx",
     "pdf",
@@ -326,7 +394,41 @@
     "docx",
     "txt",
     "html"
-   ]
+   ],
+   "trustScore": 87,
+   "trustBreakdown": {
+    "training": 25,
+    "location": 25,
+    "retention": 25,
+    "evidence": 12
+   },
+   "dataSafety": {
+    "trainsOnUserData": "no, nothing is sent (desktop app)",
+    "whereDataGoes": "stays on your device",
+    "retention": "No server copy. Files stay where you save them.",
+    "hostingRegion": "not applicable"
+   },
+   "claims": [
+    {
+     "text": "The Document Foundation says LibreOffice 26.8 has no generative AI features and does not send documents to remote services. Reported by the press, not yet read on its own site.",
+     "source": "https://techcrunch.com/?p=3174448",
+     "quality": "press",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "The Document Foundation's position is built around privacy and offline use, as reported by the press.",
+     "source": "https://www.ibtimes.co.uk/libreoffice-26-8-no-built-ai-privacy-1824099",
+     "quality": "press",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "LibreOffice's own privacy policy (dated February 2022) covers data collected when you visit its website.",
+     "source": "https://www.libreoffice.org/privacy-policy-en",
+     "quality": "official",
+     "date": "2026-12-19"
+    }
+   ],
+   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add."
   },
   {
    "id": "obsidian",
@@ -661,8 +763,8 @@
    ],
    "skill": "beginner",
    "model": "open-source",
-   "status": "draft",
-   "lastVerified": null,
+   "status": "verified",
+   "lastVerified": "2026-12-19",
    "exports": [
     "pptx",
     "pdf",
@@ -674,7 +776,41 @@
     "jpg",
     "svg",
     "pdf"
-   ]
+   ],
+   "trustScore": 87,
+   "trustBreakdown": {
+    "training": 25,
+    "location": 25,
+    "retention": 25,
+    "evidence": 12
+   },
+   "dataSafety": {
+    "trainsOnUserData": "no, nothing is sent (desktop app)",
+    "whereDataGoes": "stays on your device",
+    "retention": "No server copy. Files stay where you save them.",
+    "hostingRegion": "not applicable"
+   },
+   "claims": [
+    {
+     "text": "The Document Foundation says LibreOffice 26.8 has no generative AI features and does not send documents to remote services. Reported by the press, not yet read on its own site.",
+     "source": "https://techcrunch.com/?p=3174448",
+     "quality": "press",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "The Document Foundation's position is built around privacy and offline use, as reported by the press.",
+     "source": "https://www.ibtimes.co.uk/libreoffice-26-8-no-built-ai-privacy-1824099",
+     "quality": "press",
+     "date": "2026-12-19"
+    },
+    {
+     "text": "LibreOffice's own privacy policy (dated February 2022) covers data collected when you visit its website.",
+     "source": "https://www.libreoffice.org/privacy-policy-en",
+     "quality": "official",
+     "date": "2026-12-19"
+    }
+   ],
+   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add."
   },
   {
    "id": "resolve",
@@ -1122,13 +1258,29 @@
    ],
    "skill": "intermediate",
    "model": "free",
-   "status": "draft",
-   "lastVerified": null,
+   "status": "partial",
+   "lastVerified": "2026-12-19",
    "exports": [],
    "imports": [
     "git",
     "html"
-   ]
+   ],
+   "trustScore": null,
+   "dataSafety": {
+    "trainsOnUserData": "not researched",
+    "whereDataGoes": "published publicly by design on the Free plan",
+    "retention": "not researched",
+    "hostingRegion": "not researched"
+   },
+   "claims": [
+    {
+     "text": "On GitHub Free, Pages works only from public repositories, so your site and its source are public. Private-repository Pages needs a paid plan.",
+     "source": "https://docs.github.com/en/enterprise-server@3.23/pages/getting-started-with-github-pages/creating-a-github-pages-site",
+     "quality": "official",
+     "date": "2026-12-19"
+    }
+   ],
+   "notFound": "training use, retention, hosting region. No score until these are checked."
   },
   {
    "id": "netlify",
@@ -1225,5 +1377,15 @@
     "html"
    ]
   }
- ]
+ ],
+ "trustRubric": {
+  "outOf": 100,
+  "factors": {
+   "training": "25: none by default, or nothing leaves your device. 15: you control it with a setting. 0: unknown or on by default.",
+   "location": "25: stays on your device. 12: stored with the provider. 0: published publicly by design.",
+   "retention": "25: documented time limits and you can delete (or nothing is stored). 12: you can delete but the period is unclear. 0: unknown.",
+   "evidence": "25: every claim from the vendor's own pages. 12: some claims from press reports. 0: unsourced."
+  },
+  "rule": "A score is shown only when all four factors are researched. Based on public policy as of the check date, never a guarantee."
+ }
 }

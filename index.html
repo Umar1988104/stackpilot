@@ -41,7 +41,7 @@
   <nav>
     <a href="#top" class="on"><svg class="i"><use href="#home"/></svg>Home</a>
     <a href="#library"><svg class="i"><use href="#explore"/></svg>Explore</a>
-    <a href="#plan"><svg class="i"><use href="#compare"/></svg>Compare</a>
+    <a href="#compat"><svg class="i"><use href="#compare"/></svg>Compare</a>
     <a href="#stages"><svg class="i"><use href="#saved"/></svg>Roadmap</a>
     <a href="#status"><svg class="i"><use href="#users"/></svg>Status</a>
   </nav>
@@ -129,7 +129,13 @@
 <section id="library">
   <p class="tag">Tool library</p>
   <h2 class="big">Browse the <span>catalog</span></h2>
-  <p class="note">Draft catalog: names, links and categories only. Prices and trust scores are added in verified batches, each with a source and a date.</p>
+  <p class="note">Most tools are still drafts: names, links and categories only. Trust scores are added in verified batches, each claim with a source and a date.</p>
+  <details class="ev rubric"><summary>How the trust score works</summary><p class="note">Four factors, 25 points each, from the tool's public policy. A score is shown only when all four are researched, and it is never a guarantee.</p>
+  <ul><li><b>Training on your content.</b> 25: none by default or nothing leaves your device. 15: you control it with a setting. 0: unknown or on by default.</li>
+  <li><b>Where your content goes.</b> 25: stays on your device. 12: stored with the provider. 0: published publicly by design.</li>
+  <li><b>Retention and deletion.</b> 25: documented limits and you can delete. 12: you can delete but the period is unclear. 0: unknown.</li>
+  <li><b>Evidence.</b> 25: every claim from the vendor's own pages. 12: some from press reports. 0: unsourced.</li></ul>
+  <p class="note">Sponsors never affect scores. Owners can dispute a fact with evidence but cannot edit their own score.</p></details>
   <div class="lib-bar">
     <input id="lib-q" type="search" placeholder="Search tools or tasks, e.g. poster" aria-label="Search tools">
     <select id="lib-skill" aria-label="Skill level"><option value="">Any skill level</option><option value="beginner">Beginner only</option><option value="intermediate">Up to intermediate</option><option value="expert">All levels</option></select>
@@ -140,6 +146,19 @@
   <div class="row" id="tpl"></div><div class="row" id="catchips"></div>
   <p class="note" id="lib-count" role="status"></p>
   <div class="tgrid" id="tgrid"></div>
+</section>
+
+<section id="doctor" class="card">
+  <header class="rhd"><div><h2>Stack Doctor</h2><p class="note">Paste the tools you already use. It finds overlaps, free options, gaps and data-safety flags.</p></div></header>
+  <textarea id="doc-in" rows="2" placeholder="Canva, Notion, Figma, Google Docs" aria-label="Tools you use"></textarea>
+  <div class="cta"><button type="button" class="btn dark" id="doc-run">Check my stack</button><button type="button" class="ghost" id="doc-ex">Use an example</button></div>
+  <div id="doc-out"></div>
+</section>
+
+<section id="compat" class="card">
+  <h2>Compatibility check</h2><p class="note">Pick two tools to see if one can hand its files to the other.</p>
+  <div class="lib-bar"><select id="cc-a" aria-label="From tool"></select><b>then</b><select id="cc-b" aria-label="To tool"></select></div>
+  <div id="cc-out"></div>
 </section>
 
 <section id="stages" class="card"><h2>Roadmap</h2><ol id="stage-list" class="chips"></ol></section>
@@ -154,6 +173,7 @@
 <script src="js/neural.js" defer></script>
 <script src="js/flowchart.js" defer></script>
 <script src="js/ui.js" defer></script>
+<script src="js/doctor.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

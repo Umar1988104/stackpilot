@@ -184,12 +184,26 @@ footer{padding:0 40px 40px;color:var(--mut);font-size:.84rem}
 .arw span,.arw.ok,.arw.warn{padding-top:0}
 .sumrow{margin:6px 0}.warns{margin:6px 0 0;padding-left:20px;color:#8a4a00;font-size:.88rem}
 .plan .ctrl{margin:6px 0 14px}
+.tb{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;align-self:flex-start}
+.tb.high{background:#e6f6ee;color:#17724b}.tb.mid{background:#fff4d6;color:#8a5a00}.tb.low{background:#ffe5e5;color:#a32020}.tb.none{background:#f1edff;color:var(--mut);font-weight:600}
+.ev{font-size:.86rem;color:var(--mut)}.ev summary{cursor:pointer;font-weight:600;color:var(--v)}.ev ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px}
+.ev a{color:var(--v);font-weight:600}.ev small{color:var(--mut)}
+.rubric{margin:12px 0 0;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+#doc-in{width:100%;margin-top:14px;padding:14px 16px;font:inherit;border:1px solid var(--line);border-radius:16px;resize:vertical;color:var(--ink)}
+#doc-in:focus{outline:none;border-color:var(--v2);box-shadow:0 0 0 3px rgba(139,92,246,.25)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.dsec{padding:14px 16px;border-radius:16px;background:#f8f6ff;border:1px solid var(--line)}
+.dsec h4{margin:0 0 6px;font-size:1rem}.dsec ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.92rem}
+.okmsg{padding:12px 16px;border-radius:14px;background:#e6f6ee;color:#17724b;font-weight:600;margin:8px 0}
+.warns{padding:0;margin:8px 0;color:#8a4a00;font-size:.9rem}
+#compat .lib-bar b{color:var(--mut);font-weight:500}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr}.stage{min-height:380px}
   .strip{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}
   .cards{grid-template-columns:1fr}.fc,.fc:nth-child(2),.fc:nth-child(3){transform:none}
 }
 @media (max-width:760px){
+  .dgrid{grid-template-columns:1fr}
   .chain{flex-direction:column;overflow:visible}.cn{max-width:none;flex:none}
   .arw{flex:0 0 44px}.arw::before{left:50%;right:auto;top:0;bottom:6px;width:2px;height:auto}
   .arw::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid var(--v);border-left:5px solid transparent}
