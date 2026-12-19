@@ -47,6 +47,11 @@ window.SP.ui = { ready: true };
       chips(); render();
     });
   }
+  window.SP.ui.apply = o => {
+    st.q = ""; st.cats = new Set(o.cats || []); st.free = !!o.free; st.skill = o.skill || ""; st.plat = o.plat || ""; st.tpl = o.tpl || "";
+    $("lib-q").value = ""; $("lib-free").checked = st.free; $("lib-skill").value = st.skill; $("lib-plat").value = st.plat;
+    chips(); render();
+  };
   Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(([a, b]) => {
     tools = a.tools; flows = b.flows; bind(); chips(); render();
   }).catch(() => { $("lib-count").textContent = "Could not load the catalog. Check that data/tools.json is uploaded."; });

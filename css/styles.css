@@ -145,6 +145,13 @@ footer{padding:0 40px 40px;color:var(--mut);font-size:.84rem}
 .dr{color:#8a5a00;background:#fff4d6;padding:3px 10px;border-radius:99px}
 .tl footer a{color:var(--v);font-weight:600;text-decoration:none}
 .chips li.done{background:#e6f6ee;border-color:#bfe6d2;color:#17724b}.chips li.done::before{color:#17724b}
+.und{margin-bottom:34px;border-color:#cdbdff}
+.und header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.uc{padding:8px 14px;border-radius:99px;background:#f6f3ff;border:1px solid var(--line);font-size:.9rem;font-weight:600}
+.uc.main{background:var(--v);border-color:var(--v);color:#fff}
+.uc.none{font-weight:400;color:var(--mut)}
+#und-pick{display:contents}
+.und .cta{margin:16px 0 10px}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr}.stage{min-height:380px}
   .strip{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}

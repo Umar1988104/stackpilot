@@ -32,15 +32,46 @@
   }
   range.addEventListener("input", plan); plan();
 
-  // Goal box (placeholder until the real parser in Stage 2)
+  // Smart search (Stage 2)
+  let last = null;
+  async function understand(text, force) {
+    const r = await window.SP.parser.parse(force ? text + " " + force : text);
+    last = r;
+    $("und-quote").textContent = "“" + text + "”";
+    const chip = (t, c) => `<span class="uc ${c || ""}">${t}</span>`;
+    let h = r.goals.map((g, k) => chip((k ? "Also: " : "Goal: ") + g.name, k ? "" : "main")).join("");
+    if (!r.goals.length) h += chip("I could not tell what you want to build. Pick one below.", "none");
+    else if (!r.confident && r.goals.length > 1) h += chip("Several goals found. Remove what you do not need below.", "none");
+    if (r.budget != null) h += chip("Budget " + inr(r.budget) + (r.budget === 0 ? " (free only)" : ""));
+    if (r.team) h += chip(r.team === 1 ? "Working solo" : "Team of " + r.team);
+    if (r.skill) h += chip("Skill: " + r.skill);
+    if (r.urgency) h += chip("Urgent");
+    if (r.privacy) h += chip("Private data");
+    if (r.offline) h += chip("Needs offline");
+    if (r.platform) h += chip("Platform: " + r.platformName);
+    if (r.budget == null && !r.team && !r.skill) h += chip("No limits found. You can add things like ₹500, team of 3, beginner.", "none");
+    $("und-chips").innerHTML = h;
+    $("und-fix").textContent = r.fixes.length ? "Fixed spelling: " + r.fixes.map(f => "“" + f[0] + "” to “" + f[1] + "”").join(", ") + "." : "";
+    if (r.budget != null) { range.value = Math.min(3000, Math.round(r.budget / 100) * 100); plan(); }
+    $("goal-echo").textContent = "“" + text.slice(0, 60) + "”";
+    $("goal-note").textContent = "Understood. The tool ranking itself arrives in the next stages.";
+    $("und-apply").disabled = !r.goals.length;
+    const u = $("understood"); u.hidden = false; u.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  fetch("data/flows.json").then(r => r.json()).then(d => {
+    $("und-pick").innerHTML = d.flows.map(f => `<button type="button" class="chip" data-force="${f.keywords[0]}">${f.name}</button>`).join("");
+  });
+  $("und-pick").addEventListener("click", e => { const b = e.target.closest("[data-force]"); if (b && last) understand(last.text, b.dataset.force); });
+  $("und-close").addEventListener("click", () => { $("understood").hidden = true; });
+  $("und-apply").addEventListener("click", () => {
+    if (!last || !last.goals.length) return;
+    window.SP.ui.apply({ cats: last.cats, free: last.budget === 0, skill: last.skill || "", plat: last.platform || "", tpl: last.goals.length === 1 ? last.goals[0].id : "" });
+    $("library").scrollIntoView({ behavior: "smooth" });
+  });
   $("goal-form").addEventListener("submit", e => {
     e.preventDefault(); const v = $("goal-input").value.trim();
     if (!v) { $("goal-note").textContent = "Type a goal first, for example: Website for my coaching center with ₹0"; return; }
-    const m = v.match(/₹\s?(\d[\d,]*)/);
-    if (m) range.value = Math.min(3000, Math.round(+m[1].replace(/,/g, "") / 100) * 100); else if (/free/i.test(v)) range.value = 0;
-    plan(); $("goal-echo").textContent = "“" + v.slice(0, 60) + "”";
-    $("goal-note").textContent = "Showing a sample plan. The real goal parser arrives in Stage 2.";
-    $("plan").scrollIntoView({ behavior: "smooth", block: "center" });
+    understand(v);
   });
 
   // Reveal the plan when it scrolls into view
@@ -48,7 +79,7 @@
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 1 ? "done" : i === 1 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 2 ? "done" : i === 2 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [
