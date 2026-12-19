@@ -68,7 +68,7 @@
     <p class="tag">Plan • Build • Grow <i></i></p>
     <h1>StackPilot<br>Your AI Tool<br><span>Navigator<svg viewBox="0 0 260 18" preserveAspectRatio="none"><path d="M2 12c40-8 80-9 120-4s90 3 136-4M30 15c50-4 120-5 190-1"/></svg></span></h1>
     <p class="sub">Plan the perfect toolchain, compare options, and build smarter, all in one place.</p>
-    <div class="cta"><a class="btn dark" href="#plan">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#library"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
+    <div class="cta"><a class="btn dark" href="#top" id="start">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#library"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
     <p class="note" id="goal-note" role="status">Type a goal in the search bar, for example: Team of 4 beginners, ₹0, startup website and a pitch deck</p>
   </div>
 
@@ -96,6 +96,12 @@
   <div class="row"><span class="lab">Not right? Pick one</span><span id="und-pick" class="row"></span></div>
 </section>
 
+<section id="plan" class="card plan">
+  <header><div><h2>Your toolchain</h2><p class="note" id="plan-sub">The planner picks one tool per step so the whole chain works together.</p></div><span class="badge">Draft data</span></header>
+  <div class="ctrl"><label for="budget">Monthly budget <output id="budget-out">Not set</output></label><input id="budget" type="range" min="0" max="3000" step="100" value="0"></div>
+  <div id="plan-body"></div>
+</section>
+
 <section id="recs" class="card" hidden>
   <header class="rhd"><div><h2>Ranked tools for each step</h2><p class="note">Scored by fuzzy rules using only what the draft catalog knows: skill level, pricing type and platforms. Trust scores and real pros and cons arrive when tools are verified.</p></div><span class="badge">Draft data</span></header>
   <div id="recs-body"></div>
@@ -108,13 +114,6 @@
   <li><svg class="i"><use href="#lock"/></svg><b>Data Safe</b><small>Know what's shared</small></li>
   <li><svg class="i"><use href="#inf"/></svg><b>100% Free</b><small>Always</small></li>
 </ul>
-
-<section id="plan" class="card plan">
-  <header><div><h2>Try a sample plan</h2><p class="note">Made-up tools and scores, only to show how it will feel.</p></div><span class="badge">Sample data</span></header>
-  <div class="flow" id="flow"></div>
-  <div class="ctrl"><label for="budget">Monthly budget <output id="budget-out">₹0</output></label><input id="budget" type="range" min="0" max="3000" step="100" value="0"></div>
-  <div class="stats"><div><small>Total cost</small><b id="s-cost">₹0</b></div><div><small>Average trust</small><b id="s-trust">0</b></div><div><small>Steps covered</small><b>6 of 6</b></div></div>
-</section>
 
 <section id="features">
   <p class="tag">Powerful Features</p>

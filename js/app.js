@@ -2,35 +2,24 @@
   const $ = id => document.getElementById(id);
   const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 
-  // Sample data: fictional tools, only for the preview
-  const D = [
-    ["Idea",[["Notebook Lite",0,88],["MindCanvas",299,92],["ThinkDesk Pro",799,95]]],
-    ["Design",[["PixelFree",0,74],["Frameo",499,90],["Studio Prime",1299,94]]],
-    ["Content",[["DraftPad",0,70],["Wordsmith",399,86],["Scribe Pro",899,91]]],
-    ["Code",[["OpenEditor",0,93],["CodePilot",799,81],["Forge IDE",1499,85]]],
-    ["Hosting",[["PagesHost",0,90],["CloudNest",299,92],["EdgeBox",999,95]]],
-    ["Launch",[["LaunchKit Free",0,72],["Beacon",299,85],["Orbit Promo",799,88]]]
-  ];
-  const flow = $("flow"), range = $("budget");
-  flow.innerHTML = D.map((s, i) => `<div class="node" style="--d:${i * 70}ms"><small>${s[0]}</small><b></b><span class="price"></span><div class="ring"></div></div>`).join("");
-  const nodes = [...flow.children];
-
-  function plan() {
-    const budget = +range.value, cap = budget / D.length;
-    range.style.setProperty("--p", budget / 30 + "%");
-    $("budget-out").textContent = inr(budget) + " / month";
-    let cost = 0, trust = 0;
-    D.forEach((s, i) => {
-      const ok = s[1].filter(o => o[1] <= cap), p = ok.reduce((a, b) => b[2] > a[2] ? b : a, ok[0]), n = nodes[i];
-      n.querySelector("b").textContent = p[0];
-      n.querySelector(".price").textContent = p[1] ? inr(p[1]) + " / month" : "Free";
-      const r = n.querySelector(".ring"); r.dataset.n = p[2]; r.style.setProperty("--p", p[2]);
-      r.style.setProperty("--c", p[2] >= 85 ? "#22a06b" : p[2] >= 75 ? "#e0a100" : "#e8741a");
-      cost += p[1]; trust += p[2];
-    });
-    $("s-cost").textContent = inr(cost); $("s-trust").textContent = Math.round(trust / D.length);
+  // Planner (Stage 4)
+  const range = $("budget"); let budgetSet = false;
+  const EX = ["Website for my coaching center, ₹0, beginner", "Poster and reel for a college fest, free only, urgent", "Team of 4 beginners, ₹0, startup website and a pitch deck"];
+  const EMPTY = '<p class="note">Nothing planned yet. Describe a goal in the search bar, or try one of these:</p><div class="row">' + EX.map(x => `<button type="button" class="chip" data-ex="${x}">${x}</button>`).join("") + "</div>";
+  $("plan-body").innerHTML = EMPTY;
+  const sync = () => { range.style.setProperty("--p", range.value / 30 + "%"); $("budget-out").textContent = budgetSet ? inr(range.value) + " / month" : "Not set"; };
+  async function build() {
+    if (!last || !last.goals.length) { $("plan-body").innerHTML = EMPTY; window.SP.ui.showRecs({ goals: [] }); return; }
+    const { tools, flows } = await window.SP.ui.data();
+    const budget = budgetSet ? +range.value : last.budget;
+    const ctx = { budget, skill: last.skill, urgency: last.urgency, privacy: last.privacy, offline: last.offline, platform: last.platform, platName: last.platformName };
+    $("plan-body").innerHTML = last.goals.map(g => { const f = flows.find(x => x.id === g.id); return window.SP.flowchart.render(window.SP.genetic.plan(f, tools, ctx), f); }).join("");
+    window.SP.ui.showRecs(Object.assign({}, last, { budget }));
   }
-  range.addEventListener("input", plan); plan();
+  let tmr; range.addEventListener("input", () => { budgetSet = true; sync(); clearTimeout(tmr); tmr = setTimeout(build, 60); });
+  $("plan-body").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) { $("goal-input").value = b.dataset.ex; understand(b.dataset.ex); } });
+  $("start").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); $("goal-input").focus(); });
+  sync();
 
   // Smart search (Stage 2)
   let last = null;
@@ -52,10 +41,10 @@
     if (r.budget == null && !r.team && !r.skill) h += chip("No limits found. You can add things like ₹500, team of 3, beginner.", "none");
     $("und-chips").innerHTML = h;
     $("und-fix").textContent = r.fixes.length ? "Fixed spelling: " + r.fixes.map(f => "“" + f[0] + "” to “" + f[1] + "”").join(", ") + "." : "";
-    if (r.budget != null) { range.value = Math.min(3000, Math.round(r.budget / 100) * 100); plan(); }
+    budgetSet = r.budget != null; if (budgetSet) range.value = Math.min(3000, Math.round(r.budget / 100) * 100); sync();
     $("goal-echo").textContent = "“" + text.slice(0, 60) + "”";
-    $("goal-note").textContent = "Understood. Ranked tools for each step are right below.";
-    window.SP.ui.showRecs(r);
+    $("goal-note").textContent = "Understood. Your toolchain and ranked tools are right below.";
+    build();
     $("und-apply").disabled = !r.goals.length;
     const u = $("understood"); u.hidden = false; u.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -75,12 +64,9 @@
     understand(v);
   });
 
-  // Reveal the plan when it scrolls into view
-  new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); o.unobserve(x.target); } }), { threshold: .2 }).observe(flow);
-
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 3 ? "done" : i === 3 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 4 ? "done" : i === 4 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [

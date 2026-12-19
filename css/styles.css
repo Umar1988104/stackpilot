@@ -173,12 +173,27 @@ footer{padding:0 40px 40px;color:var(--mut);font-size:.84rem}
 .rc details{color:var(--mut)}.rc summary{cursor:pointer;font-weight:600;color:var(--v)}
 .rc ol{margin:8px 0 0;padding-left:18px}.rc ol small{color:var(--mut)}
 .rc>a{color:var(--v);font-weight:600;text-decoration:none;margin-top:auto}
+.chain{display:flex;align-items:stretch;overflow-x:auto;padding:8px 2px 14px;margin-top:10px}
+.cn{flex:1 1 120px;min-width:0;max-width:210px;padding:12px;border-radius:18px;background:#fff;border:1px solid #cdbdff;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;animation:pop .5s both;animation-delay:calc(var(--i)*80ms)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.cn small{color:var(--mut)}.cn b{font-size:.98rem;overflow-wrap:anywhere;letter-spacing:-.01em}.cn .fit{align-self:flex-start}.alt{font-size:.76rem;color:var(--mut)}
+.arw{flex:0 0 50px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.68rem;font-weight:600;color:var(--mut);position:relative;line-height:1.2}
+.arw::before{content:"";position:absolute;left:0;right:6px;top:50%;height:2px;background:var(--v);opacity:.45}
+.arw::after{content:"";position:absolute;right:0;top:50%;margin-top:-5px;border:5px solid transparent;border-left:7px solid var(--v);opacity:.7}
+.arw.ok{color:#17724b}.arw.warn{color:#b45309}.arw.warn::before{background:#e0a100;opacity:1}.arw.warn::after{border-left-color:#e0a100}
+.arw span,.arw.ok,.arw.warn{padding-top:0}
+.sumrow{margin:6px 0}.warns{margin:6px 0 0;padding-left:20px;color:#8a4a00;font-size:.88rem}
+.plan .ctrl{margin:6px 0 14px}
 @media (max-width:1000px){
   .hero{grid-template-columns:1fr}.stage{min-height:380px}
   .strip{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(3,1fr)}
   .cards{grid-template-columns:1fr}.fc,.fc:nth-child(2),.fc:nth-child(3){transform:none}
 }
 @media (max-width:760px){
+  .chain{flex-direction:column;overflow:visible}.cn{max-width:none;flex:none}
+  .arw{flex:0 0 44px}.arw::before{left:50%;right:auto;top:0;bottom:6px;width:2px;height:auto}
+  .arw::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -5px;border:5px solid transparent;border-top:7px solid var(--v);border-left:5px solid transparent}
+  .arw.warn::after{border-top-color:#e0a100}
   .rgrid{grid-template-columns:1fr}
   .side{inset:auto 0 0 0;width:auto;height:70px;flex-direction:row;padding:6px 10px;gap:0;border:0;border-top:1px solid var(--line)}
   .logo,.free{display:none}.side nav{flex-direction:row;padding:0}.side nav a{flex:1;padding:8px 0;font-size:.7rem}

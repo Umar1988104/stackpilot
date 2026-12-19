@@ -62,6 +62,7 @@ window.SP.ui = { ready: true };
     <ul class="why">${x.pros.slice(0, 2).map(p => `<li class="p">${esc(p)}</li>`).join("")}${x.cons.slice(0, 2).map(p => `<li class="c">${esc(p)}</li>`).join("")}${x.pros.length + x.cons.length ? "" : '<li class="n">No strong signals, so ranked by the basics</li>'}</ul>
     <details><summary>Rules that fired</summary><ol>${x.fired.map(f => `<li>${esc(f.text)} <small>strength ${f.w}</small></li>`).join("") || "<li>None. Only the default rule applied.</li>"}</ol></details>
     <a href="${esc(x.tool.url)}" target="_blank" rel="noopener noreferrer">Visit site</a></article>`;
+  window.SP.ui.data = () => loadP.then(() => ({ tools, flows }));
   window.SP.ui.showRecs = async r => {
     await loadP; const box = $("recs");
     if (!r.goals.length) { box.hidden = true; return; }

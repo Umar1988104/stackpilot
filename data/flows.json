@@ -12,27 +12,37 @@
    "steps": [
     {
      "name": "Plan",
-     "category": "writing"
+     "category": "writing",
+     "out": []
     },
     {
      "name": "Design",
-     "category": "design"
+     "category": "design",
+     "out": []
     },
     {
      "name": "Write",
-     "category": "writing"
+     "category": "writing",
+     "out": [
+      "md"
+     ]
     },
     {
      "name": "Build",
-     "category": "coding"
+     "category": "coding",
+     "out": [
+      "git"
+     ]
     },
     {
      "name": "Host",
-     "category": "hosting"
+     "category": "hosting",
+     "out": []
     },
     {
      "name": "Announce",
-     "category": "design"
+     "category": "design",
+     "out": []
     }
    ]
   },
@@ -47,23 +57,31 @@
    "steps": [
     {
      "name": "Plan",
-     "category": "writing"
+     "category": "writing",
+     "out": []
     },
     {
      "name": "Design",
-     "category": "design"
+     "category": "design",
+     "out": [
+      "png",
+      "svg"
+     ]
     },
     {
      "name": "Build",
-     "category": "coding"
+     "category": "coding",
+     "out": []
     },
     {
      "name": "Automate",
-     "category": "data-automation"
+     "category": "data-automation",
+     "out": []
     },
     {
      "name": "Host",
-     "category": "hosting"
+     "category": "hosting",
+     "out": []
     }
    ]
   },
@@ -79,19 +97,27 @@
    "steps": [
     {
      "name": "Idea",
-     "category": "writing"
+     "category": "writing",
+     "out": []
     },
     {
      "name": "Design",
-     "category": "design"
+     "category": "design",
+     "out": [
+      "png"
+     ]
     },
     {
      "name": "Edit",
-     "category": "design"
+     "category": "design",
+     "out": [
+      "png"
+     ]
     },
     {
      "name": "Make video",
-     "category": "video-audio"
+     "category": "video-audio",
+     "out": []
     }
    ]
   },
@@ -106,19 +132,28 @@
    "steps": [
     {
      "name": "Research",
-     "category": "research"
+     "category": "research",
+     "out": [
+      "txt"
+     ]
     },
     {
      "name": "Outline",
-     "category": "writing"
+     "category": "writing",
+     "out": [
+      "md",
+      "docx"
+     ]
     },
     {
      "name": "Slides",
-     "category": "presentations"
+     "category": "presentations",
+     "out": []
     },
     {
      "name": "Visuals",
-     "category": "design"
+     "category": "design",
+     "out": []
     }
    ]
   },
@@ -133,19 +168,26 @@
    "steps": [
     {
      "name": "Script",
-     "category": "writing"
+     "category": "writing",
+     "out": []
     },
     {
      "name": "Record",
-     "category": "video-audio"
+     "category": "video-audio",
+     "out": [
+      "mp4",
+      "wav"
+     ]
     },
     {
      "name": "Edit",
-     "category": "video-audio"
+     "category": "video-audio",
+     "out": []
     },
     {
      "name": "Thumbnail",
-     "category": "design"
+     "category": "design",
+     "out": []
     }
    ]
   },
@@ -161,25 +203,38 @@
    "steps": [
     {
      "name": "Find papers",
-     "category": "research"
+     "category": "research",
+     "out": [
+      "bib",
+      "pdf"
+     ]
     },
     {
      "name": "Organize",
-     "category": "research"
+     "category": "research",
+     "out": [
+      "csv"
+     ]
     },
     {
      "name": "Analyze",
-     "category": "data-automation"
+     "category": "data-automation",
+     "out": []
     },
     {
      "name": "Write",
-     "category": "writing"
+     "category": "writing",
+     "out": [
+      "docx"
+     ]
     },
     {
      "name": "Present",
-     "category": "presentations"
+     "category": "presentations",
+     "out": []
     }
    ]
   }
- ]
+ ],
+ "note": "out = file formats a step typically hands to the next one. Empty means no file handoff to check."
 }

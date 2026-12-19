@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "schema": {
-  "draftFields": "id, name, category, tasks, description, url, platforms, skill, model, status, lastVerified",
+  "draftFields": "id, name, category, tasks, description, url, platforms, skill, model, status, lastVerified, exports, imports (format lists are draft; txt is treated as universal)",
   "addWhenVerified": {
    "pricing": {
     "free": "limits of the free tier",
@@ -52,7 +52,22 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf",
+    "mp4",
+    "pptx"
+   ],
+   "imports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf",
+    "mp4"
+   ]
   },
   {
    "id": "figma",
@@ -75,7 +90,19 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ],
+   "imports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ]
   },
   {
    "id": "penpot",
@@ -94,7 +121,18 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ],
+   "imports": [
+    "png",
+    "jpg",
+    "svg"
+   ]
   },
   {
    "id": "gimp",
@@ -114,7 +152,18 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "png",
+    "jpg",
+    "pdf"
+   ],
+   "imports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ]
   },
   {
    "id": "inkscape",
@@ -135,7 +184,18 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "png",
+    "svg",
+    "pdf"
+   ],
+   "imports": [
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ]
   },
   {
    "id": "gdocs",
@@ -156,7 +216,19 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "docx",
+    "pdf",
+    "md",
+    "html",
+    "txt"
+   ],
+   "imports": [
+    "docx",
+    "txt",
+    "html"
+   ]
   },
   {
    "id": "notion",
@@ -180,7 +252,19 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "md",
+    "html",
+    "pdf",
+    "csv"
+   ],
+   "imports": [
+    "md",
+    "csv",
+    "html",
+    "txt"
+   ]
   },
   {
    "id": "grammarly",
@@ -203,7 +287,14 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "txt"
+   ],
+   "imports": [
+    "txt",
+    "docx"
+   ]
   },
   {
    "id": "lowriter",
@@ -224,7 +315,18 @@
    "skill": "beginner",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "docx",
+    "pdf",
+    "html",
+    "txt"
+   ],
+   "imports": [
+    "docx",
+    "txt",
+    "html"
+   ]
   },
   {
    "id": "obsidian",
@@ -247,7 +349,15 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "md",
+    "pdf"
+   ],
+   "imports": [
+    "md",
+    "txt"
+   ]
   },
   {
    "id": "vscode",
@@ -268,7 +378,19 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "git",
+    "html"
+   ],
+   "imports": [
+    "git",
+    "md",
+    "html",
+    "png",
+    "svg",
+    "csv"
+   ]
   },
   {
    "id": "cursor",
@@ -289,7 +411,19 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "git",
+    "html"
+   ],
+   "imports": [
+    "git",
+    "md",
+    "html",
+    "png",
+    "svg",
+    "csv"
+   ]
   },
   {
    "id": "replit",
@@ -310,7 +444,19 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "git",
+    "html"
+   ],
+   "imports": [
+    "git",
+    "md",
+    "html",
+    "png",
+    "svg",
+    "csv"
+   ]
   },
   {
    "id": "github",
@@ -334,7 +480,19 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "git",
+    "html"
+   ],
+   "imports": [
+    "git",
+    "md",
+    "html",
+    "png",
+    "svg",
+    "csv"
+   ]
   },
   {
    "id": "warp",
@@ -353,7 +511,13 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "txt"
+   ],
+   "imports": [
+    "git"
+   ]
   },
   {
    "id": "gamma",
@@ -372,7 +536,18 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "pptx",
+    "pdf",
+    "html"
+   ],
+   "imports": [
+    "docx",
+    "md",
+    "pdf",
+    "pptx"
+   ]
   },
   {
    "id": "gslides",
@@ -392,7 +567,19 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "pptx",
+    "pdf",
+    "png"
+   ],
+   "imports": [
+    "pptx",
+    "pdf",
+    "png",
+    "jpg",
+    "svg"
+   ]
   },
   {
    "id": "slidev",
@@ -412,7 +599,17 @@
    "skill": "expert",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "pdf",
+    "pptx",
+    "png",
+    "html",
+    "md"
+   ],
+   "imports": [
+    "md"
+   ]
   },
   {
    "id": "pitch",
@@ -433,7 +630,19 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "pptx",
+    "pdf",
+    "png"
+   ],
+   "imports": [
+    "pptx",
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ]
   },
   {
    "id": "loimpress",
@@ -453,7 +662,19 @@
    "skill": "beginner",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "pptx",
+    "pdf",
+    "png"
+   ],
+   "imports": [
+    "pptx",
+    "png",
+    "jpg",
+    "svg",
+    "pdf"
+   ]
   },
   {
    "id": "resolve",
@@ -474,7 +695,19 @@
    "skill": "expert",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "mp4",
+    "mp3",
+    "wav"
+   ],
+   "imports": [
+    "mp4",
+    "mp3",
+    "wav",
+    "png",
+    "jpg"
+   ]
   },
   {
    "id": "capcut",
@@ -497,7 +730,17 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "mp4",
+    "mp3"
+   ],
+   "imports": [
+    "mp4",
+    "mp3",
+    "png",
+    "jpg"
+   ]
   },
   {
    "id": "obs",
@@ -517,7 +760,11 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "mp4"
+   ],
+   "imports": []
   },
   {
    "id": "audacity",
@@ -538,7 +785,16 @@
    "skill": "beginner",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "mp3",
+    "wav"
+   ],
+   "imports": [
+    "mp3",
+    "wav",
+    "mp4"
+   ]
   },
   {
    "id": "kdenlive",
@@ -557,7 +813,20 @@
    "skill": "intermediate",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "mp4",
+    "mp3",
+    "wav"
+   ],
+   "imports": [
+    "mp4",
+    "mp3",
+    "wav",
+    "png",
+    "jpg",
+    "svg"
+   ]
   },
   {
    "id": "perplexity",
@@ -580,7 +849,16 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "md",
+    "txt"
+   ],
+   "imports": [
+    "pdf",
+    "txt",
+    "png"
+   ]
   },
   {
    "id": "notebooklm",
@@ -599,7 +877,17 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "md",
+    "txt"
+   ],
+   "imports": [
+    "pdf",
+    "docx",
+    "md",
+    "txt"
+   ]
   },
   {
    "id": "zotero",
@@ -620,7 +908,15 @@
    "skill": "beginner",
    "model": "open-source",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "bib",
+    "csv"
+   ],
+   "imports": [
+    "pdf",
+    "bib"
+   ]
   },
   {
    "id": "scholar",
@@ -639,7 +935,11 @@
    "skill": "beginner",
    "model": "free",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "bib"
+   ],
+   "imports": []
   },
   {
    "id": "elicit",
@@ -657,7 +957,14 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "csv",
+    "bib"
+   ],
+   "imports": [
+    "pdf"
+   ]
   },
   {
    "id": "gsheets",
@@ -678,7 +985,16 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "csv",
+    "xlsx",
+    "pdf"
+   ],
+   "imports": [
+    "csv",
+    "xlsx"
+   ]
   },
   {
    "id": "airtable",
@@ -701,7 +1017,14 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "csv"
+   ],
+   "imports": [
+    "csv",
+    "xlsx"
+   ]
   },
   {
    "id": "zapier",
@@ -719,7 +1042,15 @@
    "skill": "beginner",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "txt",
+    "csv"
+   ],
+   "imports": [
+    "txt",
+    "csv"
+   ]
   },
   {
    "id": "n8n",
@@ -739,7 +1070,15 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "txt",
+    "csv"
+   ],
+   "imports": [
+    "txt",
+    "csv"
+   ]
   },
   {
    "id": "make",
@@ -757,7 +1096,15 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [
+    "txt",
+    "csv"
+   ],
+   "imports": [
+    "txt",
+    "csv"
+   ]
   },
   {
    "id": "ghpages",
@@ -776,7 +1123,12 @@
    "skill": "intermediate",
    "model": "free",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [],
+   "imports": [
+    "git",
+    "html"
+   ]
   },
   {
    "id": "netlify",
@@ -795,7 +1147,13 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [],
+   "imports": [
+    "git",
+    "html",
+    "zip"
+   ]
   },
   {
    "id": "vercel",
@@ -814,7 +1172,11 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [],
+   "imports": [
+    "git"
+   ]
   },
   {
    "id": "cfpages",
@@ -832,7 +1194,12 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [],
+   "imports": [
+    "git",
+    "html"
+   ]
   },
   {
    "id": "firebase",
@@ -851,7 +1218,12 @@
    "skill": "intermediate",
    "model": "freemium",
    "status": "draft",
-   "lastVerified": null
+   "lastVerified": null,
+   "exports": [],
+   "imports": [
+    "git",
+    "html"
+   ]
   }
  ]
 }
