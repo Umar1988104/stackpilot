@@ -1,7 +1,7 @@
 {
  "schemaVersion": 1,
  "schema": {
-  "draftFields": "id, name, category, tasks, description, url, platforms, skill, model, status, lastVerified, exports, imports (format lists are draft; txt is treated as universal)",
+  "draftFields": "id, name, category, tasks, description, url, platforms, skill, model, status, lastVerified, exports, imports (format lists are draft; txt is treated as universal), collab (realtime, async or solo; draft)",
   "addWhenVerified": {
    "pricing": {
     "free": "limits of the free tier",
@@ -101,7 +101,8 @@
      "date": "2026-12-19"
     }
    ],
-   "notFound": "retention period, hosting region"
+   "notFound": "retention period, hosting region",
+   "collab": "realtime"
   },
   {
    "id": "figma",
@@ -136,7 +137,8 @@
     "jpg",
     "svg",
     "pdf"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "penpot",
@@ -166,7 +168,8 @@
     "png",
     "jpg",
     "svg"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "gimp",
@@ -197,7 +200,8 @@
     "jpg",
     "svg",
     "pdf"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "inkscape",
@@ -229,7 +233,8 @@
     "jpg",
     "svg",
     "pdf"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "gdocs",
@@ -262,7 +267,8 @@
     "docx",
     "txt",
     "html"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "notion",
@@ -332,7 +338,8 @@
      "date": "2026-12-19"
     }
    ],
-   "notFound": "hosting region (only a third-party listing says US)"
+   "notFound": "hosting region (only a third-party listing says US)",
+   "collab": "realtime"
   },
   {
    "id": "grammarly",
@@ -362,7 +369,8 @@
    "imports": [
     "txt",
     "docx"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "lowriter",
@@ -428,7 +436,8 @@
      "date": "2026-12-19"
     }
    ],
-   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add."
+   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add.",
+   "collab": "async"
   },
   {
    "id": "obsidian",
@@ -459,7 +468,8 @@
    "imports": [
     "md",
     "txt"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "vscode",
@@ -492,7 +502,8 @@
     "png",
     "svg",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "cursor",
@@ -525,7 +536,8 @@
     "png",
     "svg",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "replit",
@@ -558,7 +570,8 @@
     "png",
     "svg",
     "csv"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "github",
@@ -594,7 +607,8 @@
     "png",
     "svg",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "warp",
@@ -619,7 +633,8 @@
    ],
    "imports": [
     "git"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "gamma",
@@ -649,7 +664,8 @@
     "md",
     "pdf",
     "pptx"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "gslides",
@@ -681,7 +697,8 @@
     "png",
     "jpg",
     "svg"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "slidev",
@@ -711,7 +728,8 @@
    ],
    "imports": [
     "md"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "pitch",
@@ -744,7 +762,8 @@
     "jpg",
     "svg",
     "pdf"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "loimpress",
@@ -810,7 +829,8 @@
      "date": "2026-12-19"
     }
    ],
-   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add."
+   "notFound": "a statement on libreoffice.org about document content and telemetry. Applies to the desktop apps, not the Android viewer or cloud storage you add.",
+   "collab": "async"
   },
   {
    "id": "resolve",
@@ -843,7 +863,8 @@
     "wav",
     "png",
     "jpg"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "capcut",
@@ -876,7 +897,8 @@
     "mp3",
     "png",
     "jpg"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "obs",
@@ -900,7 +922,8 @@
    "exports": [
     "mp4"
    ],
-   "imports": []
+   "imports": [],
+   "collab": "solo"
   },
   {
    "id": "audacity",
@@ -930,7 +953,8 @@
     "mp3",
     "wav",
     "mp4"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "kdenlive",
@@ -962,7 +986,8 @@
     "png",
     "jpg",
     "svg"
-   ]
+   ],
+   "collab": "solo"
   },
   {
    "id": "perplexity",
@@ -994,7 +1019,8 @@
     "pdf",
     "txt",
     "png"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "notebooklm",
@@ -1023,7 +1049,8 @@
     "docx",
     "md",
     "txt"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "zotero",
@@ -1052,7 +1079,8 @@
    "imports": [
     "pdf",
     "bib"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "scholar",
@@ -1075,7 +1103,8 @@
    "exports": [
     "bib"
    ],
-   "imports": []
+   "imports": [],
+   "collab": "solo"
   },
   {
    "id": "elicit",
@@ -1100,7 +1129,8 @@
    ],
    "imports": [
     "pdf"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "gsheets",
@@ -1130,7 +1160,8 @@
    "imports": [
     "csv",
     "xlsx"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "airtable",
@@ -1160,7 +1191,8 @@
    "imports": [
     "csv",
     "xlsx"
-   ]
+   ],
+   "collab": "realtime"
   },
   {
    "id": "zapier",
@@ -1186,7 +1218,8 @@
    "imports": [
     "txt",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "n8n",
@@ -1214,7 +1247,8 @@
    "imports": [
     "txt",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "make",
@@ -1240,7 +1274,8 @@
    "imports": [
     "txt",
     "csv"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "ghpages",
@@ -1280,7 +1315,8 @@
      "date": "2026-12-19"
     }
    ],
-   "notFound": "training use, retention, hosting region. No score until these are checked."
+   "notFound": "training use, retention, hosting region. No score until these are checked.",
+   "collab": "async"
   },
   {
    "id": "netlify",
@@ -1305,7 +1341,8 @@
     "git",
     "html",
     "zip"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "vercel",
@@ -1328,7 +1365,8 @@
    "exports": [],
    "imports": [
     "git"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "cfpages",
@@ -1351,7 +1389,8 @@
    "imports": [
     "git",
     "html"
-   ]
+   ],
+   "collab": "async"
   },
   {
    "id": "firebase",
@@ -1375,7 +1414,8 @@
    "imports": [
     "git",
     "html"
-   ]
+   ],
+   "collab": "async"
   }
  ],
  "trustRubric": {

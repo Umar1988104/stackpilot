@@ -97,6 +97,12 @@ window.SP = window.SP || {};
       }
       save();
     },
+    // For Brain View: the real internal state for one tool
+    inspect(tool, ctx, base) {
+      if (!inited) return null;
+      const x = feats(tool, ctx, base), f = fwd(W, x), f0 = fwd(W0, x), G = goals.length, sl = (a, b) => x.slice(a, b).reduce((s, v) => s + Math.abs(v), 0);
+      return { h: f.h, p: f.p, p0: f0.p, groups: [["Goal", sl(0, G)], ["Category", sl(G, G + 8)], ["Tool traits", sl(G + 8, G + 13)], ["Your limits", sl(G + 13, G + 19)], ["Rule score", x[G + 19]], ["Which tool", sl(G + 20, IN)]] };
+    },
     vote: (id, goal) => { const b = buf.find(x => x.tid === id && x.goal === goal); return b ? b.y : null; },
     stats() {
       const conf = n / (n + 20);

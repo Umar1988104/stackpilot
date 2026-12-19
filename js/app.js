@@ -13,15 +13,16 @@
     const { tools, flows } = await window.SP.ui.data();
     const budget = budgetSet ? +range.value : last.budget;
     const ctx = { budget, skill: last.skill, urgency: last.urgency, privacy: last.privacy, offline: last.offline, platform: last.platform, platName: last.platformName };
-    const plans = last.goals.map(g => { const f = flows.find(x => x.id === g.id); return { flow: f, res: window.SP.genetic.plan(f, tools, Object.assign({}, ctx, { goal: g.id })) }; });
+    const plans = last.goals.map(g => { const f = flows.find(x => x.id === g.id); const cg = Object.assign({}, ctx, { goal: g.id }); return { flow: f, ctx: cg, res: window.SP.genetic.plan(f, tools, cg) }; });
     $("plan-body").innerHTML = plans.map(p => window.SP.flowchart.render(p.res, p.flow)).join("");
     window.SP.state = { plans }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
+    document.dispatchEvent(new CustomEvent("sp:planned"));
     window.SP.ui.showRecs(Object.assign({}, last, { budget }));
   }
   document.addEventListener("sp:learned", () => build());
   let tmr; range.addEventListener("input", () => { budgetSet = true; sync(); clearTimeout(tmr); tmr = setTimeout(build, 60); });
-  $("plan-body").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) { $("goal-input").value = b.dataset.ex; understand(b.dataset.ex); } });
-  $("start").addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); $("goal-input").focus(); });
+  $("plan-body").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) { $("goal-input").value = b.dataset.ex; window.SP.go("plan"); understand(b.dataset.ex); } });
+  $("start").addEventListener("click", e => { e.preventDefault(); window.SP.go("plan"); $("goal-input").focus(); });
   sync();
 
   // Smart search (Stage 2)
@@ -59,17 +60,17 @@
   $("und-apply").addEventListener("click", () => {
     if (!last || !last.goals.length) return;
     window.SP.ui.apply({ cats: last.cats, free: last.budget === 0, skill: last.skill || "", plat: last.platform || "", tpl: last.goals.length === 1 ? last.goals[0].id : "" });
-    $("library").scrollIntoView({ behavior: "smooth" });
+    window.SP.go("library");
   });
   $("goal-form").addEventListener("submit", e => {
     e.preventDefault(); const v = $("goal-input").value.trim();
     if (!v) { $("goal-note").textContent = "Type a goal first, for example: Website for my coaching center with ₹0"; return; }
-    understand(v);
+    window.SP.go("plan"); understand(v);
   });
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 7 ? "done" : i === 7 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 8 ? "done" : i === 8 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [

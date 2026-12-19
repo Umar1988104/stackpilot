@@ -69,8 +69,50 @@ window.SP = window.SP || {};
     $("cc-a").addEventListener("change", run); $("cc-b").addEventListener("change", run); run();
   }
 
+
+  // Trust page: sourced scores, security type, collaboration, a checklist, and your own star ratings (kept on this device)
+  function trustPage(tools) {
+    const st = { q: "", ver: false, os: false, rt: false, sort: "trust" }; let R = {};
+    try { R = JSON.parse(localStorage.getItem("stackpilot.ratings.v1") || "{}"); } catch (e) {}
+    const saveR = () => { try { localStorage.setItem("stackpilot.ratings.v1", JSON.stringify(R)); } catch (e) {} };
+    const COLLAB = { realtime: "Real-time co-editing", async: "Share and review", solo: "Solo use" };
+    const sec = t => { const w = (t.dataSafety && t.dataSafety.whereDataGoes) || ""; return /device/.test(w) ? ["Local-first", "high"] : /public/.test(w) ? ["Public by design", "low"] : /provider/.test(w) ? ["Cloud, provider-stored", "mid"] : ["Security not verified", "none"]; };
+    const chk = t => {
+      const d = t.dataSafety || {}, tr = d.trainsOnUserData || "", cl = t.claims || [], off = cl.some(c => c.quality === "official");
+      return [["No training on your content by default", /^no/.test(tr) ? "yes" : /setting/.test(tr) ? "part" : "unk"],
+        ["Data stays on your device", /device/.test(d.whereDataGoes || "") ? "yes" : d.whereDataGoes ? "no" : "unk"],
+        ["You can delete your data", /delete|no server copy/i.test(d.retention || "") ? "yes" : "unk"],
+        ["Backed by official sources", off ? "yes" : cl.length ? "part" : "unk"],
+        ["Open source", t.model === "open-source" ? "yes" : "no"],
+        ["Real-time collaboration", t.collab === "realtime" ? "yes" : t.collab ? "no" : "unk"]];
+    };
+    const G = { yes: "✓", no: "✗", part: "~", unk: "?" };
+    const chips = () => { $("tr-chips").innerHTML = [["ver", "Sourced trust data only"], ["os", "Open source"], ["rt", "Real-time collaboration"]].map(c => `<button type="button" class="chip${st[c[0]] ? " on" : ""}" data-f="${c[0]}">${c[1]}</button>`).join(""); };
+    function render() {
+      const q = st.q.toLowerCase();
+      let l = tools.filter(t => (!q || (t.name + " " + t.description + " " + t.category).toLowerCase().includes(q)) && (!st.ver || t.status !== "draft") && (!st.os || t.model === "open-source") && (!st.rt || t.collab === "realtime"));
+      l.sort((a, b) => st.sort === "name" ? a.name.localeCompare(b.name) : st.sort === "mine" ? (R[b.id] || 0) - (R[a.id] || 0) || a.name.localeCompare(b.name) : (b.trustScore ?? -1) - (a.trustScore ?? -1) || a.name.localeCompare(b.name));
+      const scored = tools.filter(t => t.trustScore != null).length, src = tools.filter(t => t.status !== "draft").length;
+      $("tr-count").textContent = `Showing ${l.length} of ${tools.length}. ${scored} have a trust score and ${src} have sourced data. The rest are not verified yet.`;
+      $("tr-grid").innerHTML = l.map(t => { const s = sec(t), k = trust.cls(t.trustScore ?? 0), r = R[t.id] || 0; return `<article class="tc"><div class="th"><span class="av">${esc(t.name[0])}</span><div><h3>${esc(t.name)}</h3><small>${CATS[t.category]}</small></div>
+        <span class="gauge ${t.trustScore == null ? "none" : k}" style="--p:${t.trustScore ?? 0}" data-n="${t.trustScore ?? "?"}" title="${t.trustScore == null ? "Not scored yet" : "Trust score"}"></span></div>
+        <div class="meta"><span class="tb ${s[1]}">${s[0]}</span><span class="tb none">${COLLAB[t.collab] || "Collaboration unknown"}</span>${t.model === "open-source" ? '<span class="tb high">Open source</span>' : ""}</div>
+        <ul class="chk">${chk(t).map(c => `<li class="${c[1]}"><b>${G[c[1]]}</b>${c[0]}</li>`).join("")}</ul>
+        <div class="stars" data-id="${t.id}" role="group" aria-label="Your rating for ${esc(t.name)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star${r >= n ? " on" : ""}" data-n="${n}" aria-label="Rate ${esc(t.name)} ${n} out of 5">★</button>`).join("")}<small>${r ? "Your rating: " + r + "/5" : "Rate it"}</small></div>
+        ${trust.evidence(t)}</article>`; }).join("") || '<p class="note">No tools match. Try clearing a filter.</p>';
+    }
+    $("tr-q").addEventListener("input", e => { st.q = e.target.value.trim(); render(); });
+    $("tr-sort").addEventListener("change", e => { st.sort = e.target.value; render(); });
+    $("tr-chips").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; st[b.dataset.f] = !st[b.dataset.f]; chips(); render(); });
+    $("tr-grid").addEventListener("click", e => {
+      const b = e.target.closest(".star"); if (!b) return; const id = b.parentNode.dataset.id, n = +b.dataset.n;
+      R[id] === n ? delete R[id] : R[id] = n; saveR(); render();
+    });
+    chips(); render();
+  }
+
   if (window.SP.ui && window.SP.ui.data) window.SP.ui.data().then(({ tools }) => {
-    compat(tools);
+    compat(tools); trustPage(tools);
     $("doc-run").addEventListener("click", () => { $("doc-out").innerHTML = doctor(tools, $("doc-in").value); });
     $("doc-ex").addEventListener("click", () => { $("doc-in").value = "Canva, Figma, Notion, Google Docs, GitHub"; $("doc-out").innerHTML = doctor(tools, $("doc-in").value); });
   });

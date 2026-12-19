@@ -25,7 +25,7 @@ window.SP = window.SP || {};
     if (!plans.length) { $("team-out").innerHTML = '<p class="note">Describe a goal in the search bar first. The team plan splits that plan into tasks.</p>'; return; }
     const tasks = [];
     plans.forEach(pl => pl.res.choice.forEach((tool, i) => tasks.push({ flow: pl.flow.name, step: pl.flow.steps[i].name, category: pl.flow.steps[i].category, tool })));
-    const r = window.SP.genetic.assign(tasks, people);
+    const r = window.SP.genetic.assign(tasks, people); window.SP.state = window.SP.state || {}; window.SP.state.team = r;
     const lab = v => v >= .9 ? ["strong", "Good match"] : v >= .4 ? ["okay", "Stretch"] : ["poor", "Too hard"];
     const maxLoad = Math.max(...r.load, 1);
     const cards = people.map((p, j) => {

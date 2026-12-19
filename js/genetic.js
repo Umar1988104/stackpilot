@@ -38,7 +38,7 @@ window.SP = window.SP || {};
     let scored;
     for (let g = 0; g <= GEN; g++) {
       scored = pop.map(ch => ({ ch, f: fitness(ch) })).sort((a, b) => b.f - a.f);
-      history.push({ gen: g, best: scored[0].f, avg: scored.reduce((s, x) => s + x.f, 0) / POP });
+      history.push({ gen: g, best: scored[0].f, avg: scored.reduce((s, x) => s + x.f, 0) / POP, ch: scored[0].ch.slice() });
       if (g === GEN) break;
       const pick = () => { let b = null; for (let k = 0; k < 3; k++) { const x = scored[Math.floor(rnd() * POP)]; if (!b || x.f > b.f) b = x; } return b.ch; };
       const next = scored.slice(0, 2).map(x => x.ch);                       // elitism
@@ -62,7 +62,7 @@ window.SP = window.SP || {};
     }
     const choice = best.ch.map((g, i) => cands[i][g]);
     return {
-      flow, choice, fitness: best.f, history, space, exact,
+      flow, choice, fitness: best.f, history, space, exact, cand: cands.map(cs => cs.map(t => t.name)),
       fits: best.ch.map((g, i) => fit[i][g]),
       links: best.ch.slice(0, -1).map((g, i) => cm[i][g][best.ch[i + 1]]),
       alts: cands.map((cs, i) => fit[i].filter((_, j) => j !== best.ch[i]).sort((a, b) => b.score - a.score).slice(0, 2).map(x => x.tool.name)),
@@ -91,7 +91,7 @@ window.SP = window.SP || {};
     let pop = Array.from({ length: POP }, () => tasks.map(() => Math.floor(rnd() * P))), scored;
     for (let g = 0; g <= GEN; g++) {
       scored = pop.map(ch => ({ ch, e: ev(ch) })).sort((a, b) => b.e.f - a.e.f);
-      history.push({ gen: g, best: scored[0].e.f });
+      history.push({ gen: g, best: scored[0].e.f, avg: scored.reduce((s, x) => s + x.e.f, 0) / POP });
       if (g === GEN) break;
       const pick = () => { let b = null; for (let k = 0; k < 3; k++) { const x = scored[Math.floor(rnd() * POP)]; if (!b || x.e.f > b.e.f) b = x; } return b.ch; };
       const next = scored.slice(0, 2).map(x => x.ch);

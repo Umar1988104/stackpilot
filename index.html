@@ -31,26 +31,17 @@
 <symbol id="code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></symbol>
 <symbol id="cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol>
 <symbol id="rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2a2.2 2.2 0 0 0-3-3zM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 3-.8 7.5-6 11a22 22 0 0 1-4 2z"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
+<symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
 <symbol id="pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
 </defs></svg>
 
 <div id="update-banner" class="banner" hidden><span>New version available</span><button type="button" id="update-btn">Refresh</button></div>
 
-<aside class="side">
-  <a class="logo" href="#top" aria-label="StackPilot"><svg class="i"><use href="#plane"/></svg></a>
-  <nav>
-    <a href="#top" class="on"><svg class="i"><use href="#home"/></svg>Home</a>
-    <a href="#library"><svg class="i"><use href="#explore"/></svg>Explore</a>
-    <a href="#compat"><svg class="i"><use href="#compare"/></svg>Compare</a>
-    <a href="#stages"><svg class="i"><use href="#saved"/></svg>Roadmap</a>
-    <a href="#status"><svg class="i"><use href="#users"/></svg>Status</a>
-  </nav>
-  <div class="free"><b>100% Free</b>Forever</div>
-</aside>
 
 <div class="page">
 <header class="bar">
-  <b class="name">StackPilot</b>
+  <a class="brandmark" href="#/home" aria-label="StackPilot home"><svg class="i"><use href="#plane"/></svg></a><b class="name">StackPilot</b>
   <form id="goal-form" class="find" autocomplete="off">
     <svg class="i"><use href="#search"/></svg>
     <label for="goal-input" class="sr">Describe your goal</label>
@@ -63,12 +54,13 @@
 </header>
 
 <main>
+<div class="pg" data-pg="home">
 <section class="hero">
   <div class="copy">
     <p class="tag">Plan • Build • Grow <i></i></p>
     <h1>StackPilot<br>Your AI Tool<br><span>Navigator<svg viewBox="0 0 260 18" preserveAspectRatio="none"><path d="M2 12c40-8 80-9 120-4s90 3 136-4M30 15c50-4 120-5 190-1"/></svg></span></h1>
     <p class="sub">Plan the perfect toolchain, compare options, and build smarter, all in one place.</p>
-    <div class="cta"><a class="btn dark" href="#top" id="start">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#library"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
+    <div class="cta"><a class="btn dark" href="#top" id="start">Start Planning <svg class="i"><use href="#arrow"/></svg></a><a class="btn" href="#/library"><svg class="i"><use href="#grid"/></svg>Explore Tools</a></div>
     <p class="note" id="goal-note" role="status">Type a goal in the search bar, for example: Team of 4 beginners, ₹0, startup website and a pitch deck</p>
   </div>
 
@@ -87,6 +79,28 @@
   </div>
 </section>
 
+<ul class="strip">
+  <li><svg class="i"><use href="#shield"/></svg><b>Verified Catalog</b><small>Trusted and up-to-date</small></li>
+  <li><svg class="i"><use href="#bolt"/></svg><b>Smart Planning</b><small>Flowcharts and more</small></li>
+  <li><svg class="i"><use href="#users"/></svg><b>Team Ready</b><small>Collaborate easily</small></li>
+  <li><svg class="i"><use href="#lock"/></svg><b>Data Safe</b><small>Know what's shared</small></li>
+  <li><svg class="i"><use href="#inf"/></svg><b>100% Free</b><small>Always</small></li>
+</ul>
+
+<div class="hstats"><div><b data-count id="hs-a">0</b><small>tools catalogued</small></div><div><b data-count id="hs-b">0</b><small>with sourced trust data</small></div><div><b data-count id="hs-c">0</b><small>goal templates</small></div><div><b data-count id="hs-d">3</b><small>engines: fuzzy, genetic, neural</small></div></div>
+
+<section id="features">
+  <p class="tag">Powerful Features</p>
+  <h2 class="big">More Than Just<br>a <span>Tool Finder</span></h2>
+  <p class="sub">From smart planning to AI-powered recommendations, StackPilot helps you work smarter, not harder.</p>
+  <div class="cards">
+    <article class="fc" data-go="stack" tabindex="0"><svg class="i ic"><use href="#pulse"/></svg><h3>Stack Doctor</h3><p>Find better alternatives, remove overlaps.</p><svg class="i go"><use href="#arrow"/></svg></article>
+    <article class="fc dk" data-go="brain" tabindex="0"><svg class="i ic"><use href="#bolt"/></svg><h3>Brain View</h3><p>See the reasoning behind every plan.</p><svg class="i go"><use href="#arrow"/></svg></article>
+    <article class="fc" data-go="stack" tabindex="0"><svg class="i ic"><use href="#compare"/></svg><h3>Compare Tools</h3><p>Side-by-side comparison.</p><svg class="i go"><use href="#arrow"/></svg></article>
+  </div>
+</section>
+</div>
+<div class="pg" data-pg="plan">
 <section id="understood" class="card und" hidden>
   <header><h2>Here is what I understood</h2><button type="button" id="und-close" class="ghost">Close</button></header>
   <p id="und-quote" class="note"></p>
@@ -120,36 +134,13 @@
   <div class="cta"><button type="button" class="ghost" id="ln-export">Download my learning</button><label class="ghost filebtn">Load a backup<input type="file" id="ln-import" accept="application/json" hidden></label><button type="button" class="ghost" id="ln-reset">Reset</button></div>
   <p class="note" id="ln-msg" role="status"></p>
 </section>
-
-<ul class="strip">
-  <li><svg class="i"><use href="#shield"/></svg><b>Verified Catalog</b><small>Trusted and up-to-date</small></li>
-  <li><svg class="i"><use href="#bolt"/></svg><b>Smart Planning</b><small>Flowcharts and more</small></li>
-  <li><svg class="i"><use href="#users"/></svg><b>Team Ready</b><small>Collaborate easily</small></li>
-  <li><svg class="i"><use href="#lock"/></svg><b>Data Safe</b><small>Know what's shared</small></li>
-  <li><svg class="i"><use href="#inf"/></svg><b>100% Free</b><small>Always</small></li>
-</ul>
-
-<section id="features">
-  <p class="tag">Powerful Features</p>
-  <h2 class="big">More Than Just<br>a <span>Tool Finder</span></h2>
-  <p class="sub">From smart planning to AI-powered recommendations, StackPilot helps you work smarter, not harder.</p>
-  <div class="cards">
-    <article class="fc"><svg class="i ic"><use href="#pulse"/></svg><h3>Stack Doctor</h3><p>Find better alternatives, remove overlaps.</p><svg class="i go"><use href="#arrow"/></svg></article>
-    <article class="fc dk"><svg class="i ic"><use href="#bolt"/></svg><h3>Brain View</h3><p>See the reasoning behind every plan.</p><svg class="i go"><use href="#arrow"/></svg></article>
-    <article class="fc"><svg class="i ic"><use href="#compare"/></svg><h3>Compare Tools</h3><p>Side-by-side comparison.</p><svg class="i go"><use href="#arrow"/></svg></article>
-  </div>
-</section>
-
+</div>
+<div class="pg" data-pg="library">
 <section id="library">
   <p class="tag">Tool library</p>
   <h2 class="big">Browse the <span>catalog</span></h2>
   <p class="note">Most tools are still drafts: names, links and categories only. Trust scores are added in verified batches, each claim with a source and a date.</p>
-  <details class="ev rubric"><summary>How the trust score works</summary><p class="note">Four factors, 25 points each, from the tool's public policy. A score is shown only when all four are researched, and it is never a guarantee.</p>
-  <ul><li><b>Training on your content.</b> 25: none by default or nothing leaves your device. 15: you control it with a setting. 0: unknown or on by default.</li>
-  <li><b>Where your content goes.</b> 25: stays on your device. 12: stored with the provider. 0: published publicly by design.</li>
-  <li><b>Retention and deletion.</b> 25: documented limits and you can delete. 12: you can delete but the period is unclear. 0: unknown.</li>
-  <li><b>Evidence.</b> 25: every claim from the vendor's own pages. 12: some from press reports. 0: unsourced.</li></ul>
-  <p class="note">Sponsors never affect scores. Owners can dispute a fact with evidence but cannot edit their own score.</p></details>
+  <p class="note">Trust scores and the checklist for each tool are on the <a href="#/trust">Trust page</a>.</p>
   <div class="lib-bar">
     <input id="lib-q" type="search" placeholder="Search tools or tasks, e.g. poster" aria-label="Search tools">
     <select id="lib-skill" aria-label="Skill level"><option value="">Any skill level</option><option value="beginner">Beginner only</option><option value="intermediate">Up to intermediate</option><option value="expert">All levels</option></select>
@@ -161,7 +152,25 @@
   <p class="note" id="lib-count" role="status"></p>
   <div class="tgrid" id="tgrid"></div>
 </section>
-
+</div>
+<div class="pg" data-pg="trust">
+<section id="trust">
+  <p class="tag">Trust check</p>
+  <h2 class="big">Is it safe to <span>use?</span></h2>
+  <p class="note">Scores come from each tool's public policy, with a source and a date. Sponsors never affect them. They are guidance, not a guarantee.</p>
+  <details class="ev rubric"><summary>How the trust score works</summary><p class="note">Four factors, 25 points each, from the tool's public policy. A score is shown only when all four are researched, and it is never a guarantee.</p>
+  <ul><li><b>Training on your content.</b> 25: none by default or nothing leaves your device. 15: you control it with a setting. 0: unknown or on by default.</li>
+  <li><b>Where your content goes.</b> 25: stays on your device. 12: stored with the provider. 0: published publicly by design.</li>
+  <li><b>Retention and deletion.</b> 25: documented limits and you can delete. 12: you can delete but the period is unclear. 0: unknown.</li>
+  <li><b>Evidence.</b> 25: every claim from the vendor's own pages. 12: some from press reports. 0: unsourced.</li></ul>
+  <p class="note">Sponsors never affect scores. Owners can dispute a fact with evidence but cannot edit their own score.</p></details>
+  <p class="notice">About reviews and stars: I do not show review-site ratings or review counts yet. They change constantly and each one needs a source and a date, like the trust scores. A made-up number would break the point of this page. You can rate tools yourself below, and your stars stay on this device.</p>
+  <div class="lib-bar"><input id="tr-q" type="search" placeholder="Check a tool, e.g. Notion" aria-label="Search tools"><select id="tr-sort" aria-label="Sort"><option value="trust">Highest trust first</option><option value="name">A to Z</option><option value="mine">My rating</option></select></div>
+  <div class="row" id="tr-chips"></div><p class="note" id="tr-count" role="status"></p>
+  <div class="tgrid" id="tr-grid"></div>
+</section>
+</div>
+<div class="pg" data-pg="stack">
 <section id="doctor" class="card">
   <header class="rhd"><div><h2>Stack Doctor</h2><p class="note">Paste the tools you already use. It finds overlaps, free options, gaps and data-safety flags.</p></div></header>
   <textarea id="doc-in" rows="2" placeholder="Canva, Notion, Figma, Google Docs" aria-label="Tools you use"></textarea>
@@ -174,12 +183,25 @@
   <div class="lib-bar"><select id="cc-a" aria-label="From tool"></select><b>then</b><select id="cc-b" aria-label="To tool"></select></div>
   <div id="cc-out"></div>
 </section>
-
+</div>
+<div class="pg" data-pg="brain">
+<section id="brain">
+  <p class="tag">Brain View</p>
+  <h2 class="big">Watch it <span>think</span></h2>
+  <p class="note">The real internal state of all three engines for your current plan, not a mock-up. Plan a goal first, then pick any tool.</p>
+  <div id="brain-body"></div>
+</section>
+</div>
+<div class="pg" data-pg="roadmap">
 <section id="stages" class="card"><h2>Roadmap</h2><ol id="stage-list" class="chips"></ol></section>
+
 <section id="status" class="card"><h2>Self-check</h2><ul id="health" class="health"></ul><p class="note" id="version-line"></p></section>
+</div>
 </main>
 <footer>Tool information is based on public policies, with a source and a date. It is guidance, not a guarantee.</footer>
 </div>
+
+<nav class="dock" aria-label="Pages"><a href="#/home" data-pg="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a href="#/plan" data-pg="plan"><svg class="i"><use href="#route"/></svg><span>Plan</span></a><a href="#/library" data-pg="library"><svg class="i"><use href="#grid"/></svg><span>Library</span></a><a href="#/trust" data-pg="trust"><svg class="i"><use href="#shield"/></svg><span>Trust</span></a><a href="#/stack" data-pg="stack"><svg class="i"><use href="#pulse"/></svg><span>Stack</span></a><a href="#/brain" data-pg="brain"><svg class="i"><use href="#cpu"/></svg><span>Brain</span></a><a href="#/roadmap" data-pg="roadmap"><svg class="i"><use href="#saved"/></svg><span>Roadmap</span></a></nav>
 
 <script src="js/parser.js" defer></script>
 <script src="js/fuzzy.js" defer></script>
@@ -189,6 +211,8 @@
 <script src="js/ui.js" defer></script>
 <script src="js/doctor.js" defer></script>
 <script src="js/team.js" defer></script>
+<script src="js/brain.js" defer></script>
+<script src="js/router.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>
