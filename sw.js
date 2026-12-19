@@ -1,5 +1,5 @@
 // Bump VERSION on every release so installed apps pick up the new files.
-const VERSION = "0.4.0";
+const VERSION = "0.1.1";
 const CACHE = "stackpilot-" + VERSION;
 const SHELL = [
   "./", "index.html", "manifest.json", "css/styles.css",
@@ -8,7 +8,7 @@ const SHELL = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)));
+  e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, { cache: "reload" }))))));
 });
 
 self.addEventListener("activate", e => {
@@ -24,16 +24,13 @@ self.addEventListener("message", e => {
   if (e.data === "GET_VERSION" && e.source) e.source.postMessage({ type: "VERSION", version: VERSION });
 });
 
-// Cache first for speed and offline use; refresh the cache in the background.
+// Network first, so a deploy never shows a mix of old and new files. The cache is the offline fallback.
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    caches.match(e.request, { ignoreSearch: true }).then(hit => {
-      const net = fetch(e.request).then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
-        return res;
-      }).catch(() => hit);
-      return hit || net;
-    })
+    fetch(e.request, { cache: "no-cache" }).then(res => {
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
+      return res;
+    }).catch(() => caches.match(e.request, { ignoreSearch: true }))
   );
 });
