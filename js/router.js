@@ -2,7 +2,7 @@
 window.SP = window.SP || {};
 (function () {
   const PAGES = { home: "Home", plan: "Plan", library: "Library", trust: "Trust", stack: "Stack Doctor", brain: "Brain View", roadmap: "Roadmap" };
-  const cur = () => { const h = location.hash.replace(/^#\/?/, ""); return PAGES[h] ? h : "home"; };
+  const cur = () => { const h = location.hash.replace(/^#\/?/, "").split("/")[0]; return PAGES[h] ? h : "home"; };
   function show(p) {
     document.querySelectorAll(".pg").forEach(x => x.classList.toggle("on", x.dataset.pg === p));
     document.querySelectorAll(".dock a").forEach(a => { const on = a.dataset.pg === p; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
@@ -11,7 +11,7 @@ window.SP = window.SP || {};
     document.dispatchEvent(new CustomEvent("sp:page", { detail: p }));
     if (p === "home") counts();
   }
-  window.SP.go = p => { if (location.hash !== "#/" + p) location.hash = "#/" + p; show(p); };
+  window.SP.go = p => { if (cur() !== p) location.hash = "#/" + p; show(p); };
   window.addEventListener("hashchange", () => show(cur()));
   document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); window.SP.go(g.dataset.go); } });
   document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.go) window.SP.go(e.target.dataset.go); });

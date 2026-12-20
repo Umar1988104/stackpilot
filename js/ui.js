@@ -28,8 +28,8 @@ window.SP.ui = { ready: true };
       <div class="th"><span class="av">${esc(t.name[0])}</span><div><h3>${esc(t.name)}</h3><small>${CATS[t.category] || esc(t.category)}</small></div><span class="mod ${t.model}">${MODEL[t.model] || ""}</span></div>
       <p>${esc(t.description)}</p>
       <div class="meta">${window.SP.trust.badge(t)}<span>${esc(t.skill)}</span>${t.platforms.map(p => `<span>${PLAT[p] || esc(p)}</span>`).join("")}</div>
-      ${window.SP.trust.evidence(t)}
-      <footer><span class="dr">${t.status === "verified" ? "Verified " + esc(t.lastVerified) : t.status === "partial" ? "Partly checked " + esc(t.lastVerified) : "Draft, not verified yet"}</span><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Visit site</a></footer></article>`).join("")
+      ${window.SP.extras ? window.SP.extras.howto(t) : ""}${window.SP.trust.evidence(t)}
+      <footer><span class="dr">${t.status === "verified" ? "Verified " + esc(t.lastVerified) : t.status === "partial" ? "Partly checked " + esc(t.lastVerified) : "Draft, not verified yet"}</span><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Visit site</a><button type="button" class="chip sm" data-cmp="${t.id}">Compare</button></footer></article>`).join("")
       : '<p class="note">No tools match these filters. Try clearing one.</p>';
   }
   function bind() {
@@ -63,8 +63,10 @@ window.SP.ui = { ready: true };
     <ul class="why">${x.pros.slice(0, 2).map(p => `<li class="p">${esc(p)}</li>`).join("")}${x.cons.slice(0, 2).map(p => `<li class="c">${esc(p)}</li>`).join("")}${x.pros.length + x.cons.length ? "" : '<li class="n">No strong signals, so ranked by the basics</li>'}</ul>
     <div class="fb"><span>Did it work?</span><button type="button" class="chip sm${window.SP.neural.vote(x.tool.id, gid) === 1 ? " on" : ""}" data-fb="1" data-tid="${x.tool.id}" data-goal="${gid}" data-base="${x.base}">Worked</button><button type="button" class="chip sm${window.SP.neural.vote(x.tool.id, gid) === 0 ? " on bad" : ""}" data-fb="0" data-tid="${x.tool.id}" data-goal="${gid}" data-base="${x.base}">Didn't work</button></div>
     <details><summary>Rules that fired</summary><ol>${x.fired.map(f => `<li>${esc(f.text)}${f.id === "learned" ? "" : ` <small>strength ${f.w}</small>`}</li>`).join("") || "<li>None. Only the default rule applied.</li>"}</ol></details>
+    ${window.SP.extras ? window.SP.extras.howto(x.tool) : ""}
     <a href="${esc(x.tool.url)}" target="_blank" rel="noopener noreferrer">Visit site</a></article>`;
   const ctxBy = {};
+  document.addEventListener("sp:beginner", () => { if (tools.length) render(); });
   window.SP.ui.data = () => loadP.then(() => ({ tools, flows }));
   window.SP.ui.showRecs = async r => {
     await loadP; const box = $("recs");

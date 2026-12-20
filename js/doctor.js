@@ -77,6 +77,7 @@ window.SP = window.SP || {};
     const saveR = () => { try { localStorage.setItem("stackpilot.ratings.v1", JSON.stringify(R)); } catch (e) {} };
     const COLLAB = { realtime: "Real-time co-editing", async: "Share and review", solo: "Solo use" };
     const sec = t => { const w = (t.dataSafety && t.dataSafety.whereDataGoes) || ""; return /device/.test(w) ? ["Local-first", "high"] : /public/.test(w) ? ["Public by design", "low"] : /provider/.test(w) ? ["Cloud, provider-stored", "mid"] : ["Security not verified", "none"]; };
+    window.SP.trust.sec = sec;
     const chk = t => {
       const d = t.dataSafety || {}, tr = d.trainsOnUserData || "", cl = t.claims || [], off = cl.some(c => c.quality === "official");
       return [["No training on your content by default", /^no/.test(tr) ? "yes" : /setting/.test(tr) ? "part" : "unk"],

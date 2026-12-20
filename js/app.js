@@ -15,13 +15,13 @@
     const ctx = { budget, skill: last.skill, urgency: last.urgency, privacy: last.privacy, offline: last.offline, platform: last.platform, platName: last.platformName };
     const plans = last.goals.map(g => { const f = flows.find(x => x.id === g.id); const cg = Object.assign({}, ctx, { goal: g.id }); return { flow: f, ctx: cg, res: window.SP.genetic.plan(f, tools, cg) }; });
     $("plan-body").innerHTML = plans.map(p => window.SP.flowchart.render(p.res, p.flow)).join("");
-    window.SP.state = { plans }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
+    window.SP.state = { plans, parse: last, budget }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
     document.dispatchEvent(new CustomEvent("sp:planned"));
     window.SP.ui.showRecs(Object.assign({}, last, { budget }));
   }
   document.addEventListener("sp:learned", () => build());
   let tmr; range.addEventListener("input", () => { budgetSet = true; sync(); clearTimeout(tmr); tmr = setTimeout(build, 60); });
-  $("plan-body").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) { $("goal-input").value = b.dataset.ex; window.SP.go("plan"); understand(b.dataset.ex); } });
+  $("plan-body").addEventListener("click", e => { const b = e.target.closest("[data-ex]"); if (b) { dropShare(); $("goal-input").value = b.dataset.ex; window.SP.go("plan"); understand(b.dataset.ex); } });
   $("start").addEventListener("click", e => { e.preventDefault(); window.SP.go("plan"); $("goal-input").focus(); });
   sync();
 
@@ -65,12 +65,21 @@
   $("goal-form").addEventListener("submit", e => {
     e.preventDefault(); const v = $("goal-input").value.trim();
     if (!v) { $("goal-note").textContent = "Type a goal first, for example: Website for my coaching center with ₹0"; return; }
-    window.SP.go("plan"); understand(v);
+    dropShare(); window.SP.go("plan"); understand(v);
   });
+
+  // Used by saved stacks and share links: run a goal, optionally with the slider budget
+  const dropShare = () => { if (/^#\/plan\//.test(location.hash)) history.replaceState(null, "", "#/plan"); };
+  window.SP.run = async (text, budget, keep) => {
+    if (!keep) dropShare();
+    $("goal-input").value = text; window.SP.go("plan"); await understand(text);
+    if (budget != null) { budgetSet = true; range.value = Math.min(3000, Math.round(budget / 100) * 100); sync(); build(); }
+  };
+  document.addEventListener("sp:beginner", () => build());
 
   // Roadmap
   const S = ["Foundation","Catalog","Smart search","Fuzzy engine","Planner","Trust","Team mode","Neural","Brain View","Extras","Android","Polish"];
-  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 8 ? "done" : i === 8 ? "now" : ""}">${s}</li>`).join("");
+  $("stage-list").innerHTML = S.map((s, i) => `<li class="${i < 9 ? "done" : i === 9 ? "now" : ""}">${s}</li>`).join("");
 
   // Self-check
   const checks = [

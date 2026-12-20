@@ -49,6 +49,7 @@
     <kbd>Enter</kbd>
   </form>
   <button type="button" id="install-btn" class="ghost" hidden>Install</button>
+  <label class="bm" title="Plain-language help and how-to-start steps"><input type="checkbox" id="bm"><span class="sw" aria-hidden="true"></span><b>Beginner mode</b></label>
   <span class="round" aria-hidden="true"><svg class="i"><use href="#bell"/></svg></span>
   <span class="round me" aria-hidden="true">S</span>
 </header>
@@ -101,6 +102,7 @@
 </section>
 </div>
 <div class="pg" data-pg="plan">
+<div id="glossary" class="notice" hidden><b>Plain words.</b> <b>Fit</b> is how well a tool matches your goal and limits, out of 100. <b>Trust</b> is how safe your data is, from the tool's public policy. A <b>handoff</b> is passing a file from one tool to the next. A <b>free tier</b> is a free plan with limits.</div>
 <section id="understood" class="card und" hidden>
   <header><h2>Here is what I understood</h2><button type="button" id="und-close" class="ghost">Close</button></header>
   <p id="und-quote" class="note"></p>
@@ -114,6 +116,12 @@
   <header><div><h2>Your toolchain</h2><p class="note" id="plan-sub">The planner picks one tool per step so the whole chain works together.</p></div><span class="badge">Draft data</span></header>
   <div class="ctrl"><label for="budget">Monthly budget <output id="budget-out">Not set</output></label><input id="budget" type="range" min="0" max="3000" step="100" value="0"></div>
   <div id="plan-body"></div>
+</section>
+
+<section id="whatif" class="card" hidden>
+  <header class="rhd"><div><h2>What if...?</h2><p class="note">Pick a tool in your plan and see how the whole plan reroutes if it shuts down or becomes paid.</p></div></header>
+  <div class="lib-bar"><select id="wi-tool" aria-label="Tool"></select><select id="wi-kind" aria-label="What happens"><option value="gone">It shuts down</option><option value="paid">It becomes paid</option></select><button type="button" class="btn dark" id="wi-run">Re-plan</button></div>
+  <div id="wi-out"></div>
 </section>
 
 <section id="team" class="card">
@@ -134,6 +142,19 @@
   <div class="cta"><button type="button" class="ghost" id="ln-export">Download my learning</button><label class="ghost filebtn">Load a backup<input type="file" id="ln-import" accept="application/json" hidden></label><button type="button" class="ghost" id="ln-reset">Reset</button></div>
   <p class="note" id="ln-msg" role="status"></p>
 </section>
+
+<section id="export" class="card" hidden>
+  <header class="rhd"><div><h2>Export your plan</h2><p class="note">Take it with you as a checklist, an image or a PDF.</p></div></header>
+  <div class="cta"><button type="button" class="btn dark" id="ex-md">Markdown checklist</button><button type="button" class="btn" id="ex-png">Image (PNG)</button><button type="button" class="btn" id="ex-pdf">PDF</button><button type="button" class="ghost" id="ex-copy">Copy checklist</button></div>
+  <p class="note" id="ex-msg" role="status"></p>
+</section>
+
+<section id="saved" class="card">
+  <header class="rhd"><div><h2>Saved stacks</h2><p class="note">Save a plan with a name and open it later. A share link rebuilds the same plan for anyone who opens it. Saves stay on this device.</p></div></header>
+  <div class="lib-bar"><input id="sv-name" type="text" placeholder="Name this stack, e.g. Coaching site" aria-label="Stack name"><button type="button" class="btn dark" id="sv-save">Save current plan</button></div>
+  <div id="sv-list"></div><p class="note" id="sv-msg" role="status"></p>
+</section>
+
 </div>
 <div class="pg" data-pg="library">
 <section id="library">
@@ -178,6 +199,12 @@
   <div id="doc-out"></div>
 </section>
 
+<section id="cmp" class="card">
+  <h2>Compare tools</h2><p class="note">Put two or three tools side by side on the same criteria. Tap "Compare" on any library card to add one.</p>
+  <div class="lib-bar"><select id="cm-a" aria-label="Tool 1"></select><select id="cm-b" aria-label="Tool 2"></select><select id="cm-c" aria-label="Tool 3"></select></div>
+  <div class="cmpwrap" id="cm-out"></div>
+</section>
+
 <section id="compat" class="card">
   <h2>Compatibility check</h2><p class="note">Pick two tools to see if one can hand its files to the other.</p>
   <div class="lib-bar"><select id="cc-a" aria-label="From tool"></select><b>then</b><select id="cc-b" aria-label="To tool"></select></div>
@@ -201,6 +228,8 @@
 <footer>Tool information is based on public policies, with a source and a date. It is guidance, not a guarantee.</footer>
 </div>
 
+<div id="print-sheet" aria-hidden="true"></div>
+
 <nav class="dock" aria-label="Pages"><a href="#/home" data-pg="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a href="#/plan" data-pg="plan"><svg class="i"><use href="#route"/></svg><span>Plan</span></a><a href="#/library" data-pg="library"><svg class="i"><use href="#grid"/></svg><span>Library</span></a><a href="#/trust" data-pg="trust"><svg class="i"><use href="#shield"/></svg><span>Trust</span></a><a href="#/stack" data-pg="stack"><svg class="i"><use href="#pulse"/></svg><span>Stack</span></a><a href="#/brain" data-pg="brain"><svg class="i"><use href="#cpu"/></svg><span>Brain</span></a><a href="#/roadmap" data-pg="roadmap"><svg class="i"><use href="#saved"/></svg><span>Roadmap</span></a></nav>
 
 <script src="js/parser.js" defer></script>
@@ -212,6 +241,7 @@
 <script src="js/doctor.js" defer></script>
 <script src="js/team.js" defer></script>
 <script src="js/brain.js" defer></script>
+<script src="js/extras.js" defer></script>
 <script src="js/router.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>

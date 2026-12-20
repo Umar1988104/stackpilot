@@ -1,9 +1,9 @@
 // Bump VERSION on every release so installed apps pick up the new files.
-const VERSION = "0.10.0";
+const VERSION = "0.11.0";
 const CACHE = "stackpilot-" + VERSION;
 const SHELL = [
   "./", "index.html", "manifest.json", "css/styles.css",
-  "js/app.js", "js/parser.js", "js/fuzzy.js", "js/genetic.js", "js/neural.js", "js/flowchart.js", "js/ui.js", "js/doctor.js", "js/team.js", "js/brain.js", "js/router.js",
+  "js/app.js", "js/parser.js", "js/fuzzy.js", "js/genetic.js", "js/neural.js", "js/flowchart.js", "js/ui.js", "js/doctor.js", "js/team.js", "js/brain.js", "js/extras.js", "js/router.js",
   "data/tools.json", "data/flows.json", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
