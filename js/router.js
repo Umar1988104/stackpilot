@@ -1,20 +1,29 @@
-// Pages (hash routes), the bottom dock with its magnet effect, and the count-up on Home
+// Pages (hash routes), tabs inside pages, and the bottom dock with its magnet effect
 window.SP = window.SP || {};
 (function () {
-  const PAGES = { home: "Home", plan: "Plan", library: "Library", trust: "Trust", stack: "Stack Doctor", brain: "Brain View", roadmap: "Roadmap" };
+  const PAGES = { home: "Home", plan: "Plan", library: "Library", trust: "Trust", stack: "Stack Doctor", profile: "Profile", brain: "Engine view", roadmap: "Roadmap" };
+  const GATED = { brain: 1, roadmap: 1 };                                   // only shown when "Advanced tools" is on
+  const adv = () => !!(window.SP.prefs && window.SP.prefs.get().adv);
   const cur = () => { const h = location.hash.replace(/^#\/?/, "").split("/")[0]; return PAGES[h] ? h : "home"; };
   function show(p) {
+    if (GATED[p] && !adv()) { p = "home"; if (location.hash !== "#/home") history.replaceState(null, "", "#/home"); }
     document.querySelectorAll(".pg").forEach(x => x.classList.toggle("on", x.dataset.pg === p));
     document.querySelectorAll(".dock a").forEach(a => { const on = a.dataset.pg === p; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
-    document.title = (p === "home" ? "StackPilot: Your AI Tool Navigator" : PAGES[p] + " | StackPilot");
+    document.title = p === "home" ? "StackPilot: Your AI Tool Navigator" : PAGES[p] + " | StackPilot";
     window.scrollTo(0, 0);
     document.dispatchEvent(new CustomEvent("sp:page", { detail: p }));
-    if (p === "home") counts();
   }
   window.SP.go = p => { if (cur() !== p) location.hash = "#/" + p; show(p); };
   window.addEventListener("hashchange", () => show(cur()));
-  document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); window.SP.go(g.dataset.go); } });
-  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.go) window.SP.go(e.target.dataset.go); });
+  document.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g && !g.closest(".dock")) { e.preventDefault(); window.SP.go(g.dataset.go); } });
+  document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.go && e.target.tagName !== "BUTTON") window.SP.go(e.target.dataset.go); });
+
+  // Tabs inside a page: a .seg row of buttons switches the .tabp panels of the same group
+  window.SP.tab = (group, tab) => {
+    document.querySelectorAll(`.seg[data-group="${group}"] [data-tab]`).forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+    document.querySelectorAll(`.tabp[data-group="${group}"]`).forEach(p => p.classList.toggle("on", p.dataset.tab === tab));
+  };
+  document.addEventListener("click", e => { const b = e.target.closest(".seg [data-tab]"); if (b) window.SP.tab(b.closest(".seg").dataset.group, b.dataset.tab); });
 
   // Magnet: dock icons lean toward the pointer and lift a little
   const dock = document.querySelector(".dock"), items = [...dock.querySelectorAll("a")];
@@ -27,18 +36,6 @@ window.SP = window.SP || {};
     });
   });
   dock.addEventListener("pointerleave", () => items.forEach(reset));
-
-  // Count-up numbers on Home, from the real data
-  function counts() {
-    document.querySelectorAll("[data-count]").forEach(el => {
-      const to = +el.dataset.to || 0, t0 = performance.now();
-      (function f(t) { const k = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
-    });
-  }
-  if (window.SP.ui && window.SP.ui.data) window.SP.ui.data().then(({ tools, flows }) => {
-    document.getElementById("hs-a").dataset.to = tools.length; document.getElementById("hs-b").dataset.to = tools.filter(t => t.status !== "draft").length;
-    document.getElementById("hs-c").dataset.to = flows.length; document.getElementById("hs-d").dataset.to = 3;
-    if (cur() === "home") counts();
-  });
+  document.addEventListener("sp:prefs", () => { if (GATED[cur()] && !adv()) show("home"); });
   show(cur());
 })();

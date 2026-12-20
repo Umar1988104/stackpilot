@@ -9,13 +9,13 @@
   $("plan-body").innerHTML = EMPTY;
   const sync = () => { range.style.setProperty("--p", range.value / 30 + "%"); $("budget-out").textContent = budgetSet ? inr(range.value) + " / month" : "Not set"; };
   async function build(fresh) {
-    if (!last || !last.goals.length) { $("plan-body").innerHTML = EMPTY; window.SP.ui.showRecs({ goals: [] }); window.SP.state = { plans: [] }; if (window.SP.team) window.SP.team.onPlan(null); return; }
+    if (!last || !last.goals.length) { $("plan-body").innerHTML = EMPTY; $("pseg").hidden = true; window.SP.tab("plan", "chain"); window.SP.ui.showRecs({ goals: [] }); window.SP.state = { plans: [] }; if (window.SP.team) window.SP.team.onPlan(null); return; }
     const { tools, flows } = await window.SP.ui.data();
     const budget = budgetSet ? +range.value : last.budget;
     const ctx = { budget, skill: last.skill, urgency: last.urgency, privacy: last.privacy, offline: last.offline, platform: last.platform, platName: last.platformName };
     const plans = last.goals.map(g => { const f = flows.find(x => x.id === g.id); const cg = Object.assign({}, ctx, { goal: g.id }); return { flow: f, ctx: cg, res: window.SP.genetic.plan(f, tools, cg) }; });
     $("plan-body").innerHTML = plans.map(p => window.SP.flowchart.render(p.res, p.flow)).join("");
-    window.SP.state = { plans, parse: last, budget }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
+    $("pseg").hidden = false; window.SP.state = { plans, parse: last, budget }; if (window.SP.team) window.SP.team.onPlan(last, fresh);
     document.dispatchEvent(new CustomEvent("sp:planned"));
     window.SP.ui.showRecs(Object.assign({}, last, { budget }));
   }
@@ -29,15 +29,18 @@
   let last = null;
   async function understand(text, force) {
     const r = await window.SP.parser.parse(force ? text + " " + force : text);
+    const pf = window.SP.prefs ? window.SP.prefs.get() : {}; r.fromProfile = [];
+    if (!r.skill && pf.skill) { r.skill = pf.skill; r.fromProfile.push("skill"); }
+    if (r.budget == null && pf.budget != null) { r.budget = pf.budget; r.fromProfile.push("budget"); }
     last = r;
     $("und-quote").textContent = "“" + text + "”";
     const chip = (t, c) => `<span class="uc ${c || ""}">${t}</span>`;
     let h = r.goals.map((g, k) => chip((k ? "Also: " : "Goal: ") + g.name, k ? "" : "main")).join("");
     if (!r.goals.length) h += chip("I could not tell what you want to build. Pick one below.", "none");
     else if (!r.confident && r.goals.length > 1) h += chip("Several goals found. Remove what you do not need below.", "none");
-    if (r.budget != null) h += chip("Budget " + inr(r.budget) + (r.budget === 0 ? " (free only)" : ""));
+    if (r.budget != null) h += chip("Budget " + inr(r.budget) + (r.budget === 0 ? " (free only)" : "") + (r.fromProfile.includes("budget") ? " (your usual)" : ""));
     if (r.team) h += chip(r.team === 1 ? "Working solo" : "Team of " + r.team);
-    if (r.skill) h += chip("Skill: " + r.skill);
+    if (r.skill) h += chip("Skill: " + r.skill + (r.fromProfile.includes("skill") ? " (your usual)" : ""));
     if (r.urgency) h += chip("Urgent");
     if (r.privacy) h += chip("Private data");
     if (r.offline) h += chip("Needs offline");

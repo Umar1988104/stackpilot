@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"id": "n-welcome", "date": "2026-12-20", "type": "tip", "title": "Welcome to StackPilot", "body": "Describe what you want to build and get a toolchain that fits your budget, skills and data-safety needs.", "go": "plan"},
+    {"id": "n-features", "date": "2026-12-20", "type": "update", "title": "New: compare, what-if, export and share links", "body": "Compare tools side by side, see how your plan reroutes if a tool shuts down, and export or share any plan.", "go": "plan"},
+    {"id": "n-trust-1", "date": "2026-12-19", "type": "catalog", "title": "Trust data added for 4 tools", "body": "Notion, Canva, LibreOffice and GitHub Pages now have trust information. Every claim links to its source and shows the date we checked.", "go": "trust"},
+    {"id": "n-honest", "date": "2026-12-19", "type": "tip", "title": "Most tools are still unverified", "body": "We only show trust scores we can source. Tools without one are clearly marked instead of guessed.", "go": "trust"}
+  ]
+}

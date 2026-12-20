@@ -149,19 +149,19 @@ window.SP = window.SP || {};
       const s = st(); if (!s.parse || !havePlan()) { $("sv-msg").textContent = "Make a plan first, then save it."; return; }
       const l = list(), n = $("sv-name").value.trim() || s.parse.text.slice(0, 28);
       l.unshift({ id: Date.now().toString(36), n, t: s.parse.text, b: effBudget() == null ? null : effBudget(), d: when() }); store("stackpilot.stacks.v1", JSON.stringify(l.slice(0, 30)));
-      $("sv-name").value = ""; $("sv-msg").textContent = `Saved "${n}".`; svRender();
+      $("sv-name").value = ""; $("sv-msg").textContent = `Saved "${n}".`; if (window.SP.toast) window.SP.toast(`Saved "${n}"`); svRender();
     });
     $("sv-list").addEventListener("click", e => {
       const b = e.target.closest("[data-sv]"); if (!b) return; const l = list(), o = l.find(x => x.id === b.dataset.id); if (!o) return;
       if (b.dataset.sv === "load") window.SP.run(o.t, o.b);
       else if (b.dataset.sv === "del") { store("stackpilot.stacks.v1", JSON.stringify(l.filter(x => x.id !== o.id))); svRender(); }
-      else { const u = link(o); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => $("sv-msg").textContent = "Link copied. Anyone who opens it gets this plan rebuilt.", () => $("sv-msg").textContent = u); }
+      else { const u = link(o); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { $("sv-msg").textContent = "Link copied. Anyone who opens it gets this plan rebuilt."; if (window.SP.toast) window.SP.toast("Link copied"); }, () => $("sv-msg").textContent = u); }
     });
     svRender();
   }
 
   // ---------- wire up ----------
-  function msg(t) { $("ex-msg").textContent = t; }
+  function msg(t) { $("ex-msg").textContent = t; if (window.SP.toast) window.SP.toast(t); }
   function exInit() {
     $("ex-md").addEventListener("click", () => { download("stackpilot-plan.md", new Blob([md()], { type: "text/markdown" })); msg("Downloaded the Markdown checklist."); });
     $("ex-copy").addEventListener("click", () => (navigator.clipboard ? navigator.clipboard.writeText(md()) : Promise.reject()).then(() => msg("Checklist copied."), () => msg("Copy is blocked here. Use the Markdown download instead.")));

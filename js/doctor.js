@@ -72,7 +72,7 @@ window.SP = window.SP || {};
 
   // Trust page: sourced scores, security type, collaboration, a checklist, and your own star ratings (kept on this device)
   function trustPage(tools) {
-    const st = { q: "", ver: false, os: false, rt: false, sort: "trust" }; let R = {};
+    const st = { q: "", ver: true, os: false, rt: false, sort: "trust" }; let R = {};
     try { R = JSON.parse(localStorage.getItem("stackpilot.ratings.v1") || "{}"); } catch (e) {}
     const saveR = () => { try { localStorage.setItem("stackpilot.ratings.v1", JSON.stringify(R)); } catch (e) {} };
     const COLLAB = { realtime: "Real-time co-editing", async: "Share and review", solo: "Solo use" };
@@ -94,7 +94,7 @@ window.SP = window.SP || {};
       let l = tools.filter(t => (!q || (t.name + " " + t.description + " " + t.category).toLowerCase().includes(q)) && (!st.ver || t.status !== "draft") && (!st.os || t.model === "open-source") && (!st.rt || t.collab === "realtime"));
       l.sort((a, b) => st.sort === "name" ? a.name.localeCompare(b.name) : st.sort === "mine" ? (R[b.id] || 0) - (R[a.id] || 0) || a.name.localeCompare(b.name) : (b.trustScore ?? -1) - (a.trustScore ?? -1) || a.name.localeCompare(b.name));
       const scored = tools.filter(t => t.trustScore != null).length, src = tools.filter(t => t.status !== "draft").length;
-      $("tr-count").textContent = `Showing ${l.length} of ${tools.length}. ${scored} have a trust score and ${src} have sourced data. The rest are not verified yet.`;
+      $("tr-count").textContent = `Showing ${l.length} of ${tools.length}. ${scored} have a trust score and ${src} have sourced data. The rest are not verified yet, so they are hidden until you turn off "Sourced trust data only".`;
       $("tr-grid").innerHTML = l.map(t => { const s = sec(t), k = trust.cls(t.trustScore ?? 0), r = R[t.id] || 0; return `<article class="tc"><div class="th"><span class="av">${esc(t.name[0])}</span><div><h3>${esc(t.name)}</h3><small>${CATS[t.category]}</small></div>
         <span class="gauge ${t.trustScore == null ? "none" : k}" style="--p:${t.trustScore ?? 0}" data-n="${t.trustScore ?? "?"}" title="${t.trustScore == null ? "Not scored yet" : "Trust score"}"></span></div>
         <div class="meta"><span class="tb ${s[1]}">${s[0]}</span><span class="tb none">${COLLAB[t.collab] || "Collaboration unknown"}</span>${t.model === "open-source" ? '<span class="tb high">Open source</span>' : ""}</div>

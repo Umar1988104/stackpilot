@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StackPilot: Your AI Tool Navigator</title>
 <meta name="description" content="Plan the perfect toolchain, compare options, and build smarter, all in one place.">
@@ -33,6 +35,7 @@
 <symbol id="rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2a2.2 2.2 0 0 0-3-3zM12 15l-3-3a22 22 0 0 1 2-4A13 13 0 0 1 22 2c0 3-.8 7.5-6 11a22 22 0 0 1-4 2z"/></symbol>
 <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></symbol>
 <symbol id="cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
 <symbol id="pulse" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
 </defs></svg>
 
@@ -49,10 +52,10 @@
     <kbd>Enter</kbd>
   </form>
   <button type="button" id="install-btn" class="ghost" hidden>Install</button>
-  <label class="bm" title="Plain-language help and how-to-start steps"><input type="checkbox" id="bm"><span class="sw" aria-hidden="true"></span><b>Beginner mode</b></label>
-  <span class="round" aria-hidden="true"><svg class="i"><use href="#bell"/></svg></span>
-  <span class="round me" aria-hidden="true">S</span>
+  <button type="button" class="round bellbtn" id="bellbtn" aria-label="Notifications" aria-expanded="false" aria-controls="npanel"><svg class="i"><use href="#bell"/></svg><i class="dot" id="bell-n" hidden>0</i></button>
+  <button type="button" class="round me" id="avatar" data-go="profile" aria-label="Your profile"></button>
 </header>
+<div id="npanel" class="npanel" hidden role="dialog" aria-label="Notifications"></div>
 
 <main>
 <div class="pg" data-pg="home">
@@ -80,25 +83,24 @@
   </div>
 </section>
 
-<ul class="strip">
-  <li><svg class="i"><use href="#shield"/></svg><b>Verified Catalog</b><small>Trusted and up-to-date</small></li>
-  <li><svg class="i"><use href="#bolt"/></svg><b>Smart Planning</b><small>Flowcharts and more</small></li>
-  <li><svg class="i"><use href="#users"/></svg><b>Team Ready</b><small>Collaborate easily</small></li>
-  <li><svg class="i"><use href="#lock"/></svg><b>Data Safe</b><small>Know what's shared</small></li>
-  <li><svg class="i"><use href="#inf"/></svg><b>100% Free</b><small>Always</small></li>
-</ul>
-
-<div class="hstats"><div><b data-count id="hs-a">0</b><small>tools catalogued</small></div><div><b data-count id="hs-b">0</b><small>with sourced trust data</small></div><div><b data-count id="hs-c">0</b><small>goal templates</small></div><div><b data-count id="hs-d">3</b><small>engines: fuzzy, genetic, neural</small></div></div>
-
-<section id="features">
-  <p class="tag">Powerful Features</p>
-  <h2 class="big">More Than Just<br>a <span>Tool Finder</span></h2>
-  <p class="sub">From smart planning to AI-powered recommendations, StackPilot helps you work smarter, not harder.</p>
-  <div class="cards">
-    <article class="fc" data-go="stack" tabindex="0"><svg class="i ic"><use href="#pulse"/></svg><h3>Stack Doctor</h3><p>Find better alternatives, remove overlaps.</p><svg class="i go"><use href="#arrow"/></svg></article>
-    <article class="fc dk" data-go="brain" tabindex="0"><svg class="i ic"><use href="#bolt"/></svg><h3>Brain View</h3><p>See the reasoning behind every plan.</p><svg class="i go"><use href="#arrow"/></svg></article>
-    <article class="fc" data-go="stack" tabindex="0"><svg class="i ic"><use href="#compare"/></svg><h3>Compare Tools</h3><p>Side-by-side comparison.</p><svg class="i go"><use href="#arrow"/></svg></article>
+<section class="how3">
+  <h2 class="sec">How it works</h2>
+  <div class="steps3">
+    <article><span class="n">1</span><h3>Describe your goal</h3><p>Type it the way you would say it, like "website for my coaching centre, ₹0".</p></article>
+    <article><span class="n">2</span><h3>Get a plan</h3><p>Every step gets a tool, and we check that the tools work together within your limits.</p></article>
+    <article><span class="n">3</span><h3>Check the trust</h3><p>Each tool shows what we could verify about your data, with a source and a date.</p></article>
   </div>
+</section>
+
+<section class="card trustcard">
+  <h2>Why you can trust StackPilot</h2>
+  <div class="why4">
+    <div><b>Independent</b><p>Nobody pays to rank higher. Anything sponsored would be labelled and could never change a score.</p></div>
+    <div><b>Sourced</b><p>Trust claims link to the tool's own pages and show the date we checked.</p></div>
+    <div><b>Private</b><p>No accounts, no tracking, no ads. Your goals and settings stay on your device.</p></div>
+    <div><b>Honest</b><p>Most tools are still unverified. We say so instead of guessing.</p></div>
+  </div>
+  <div class="cta"><a class="btn" href="#/trust">See how we score trust</a><a class="btn" href="privacy.html">Read our privacy policy</a></div>
 </section>
 </div>
 <div class="pg" data-pg="plan">
@@ -109,7 +111,7 @@
   <div class="row" id="und-chips"></div>
   <p class="note" id="und-fix"></p>
   <div class="cta"><button type="button" class="btn dark" id="und-apply">Show matching tools</button></div>
-  <div class="row"><span class="lab">Not right? Pick one</span><span id="und-pick" class="row"></span></div>
+  <details class="more"><summary>Not what you meant?</summary><div class="row"><span class="lab">Pick one</span><span id="und-pick" class="row"></span></div></details>
 </section>
 
 <section id="plan" class="card plan">
@@ -118,43 +120,35 @@
   <div id="plan-body"></div>
 </section>
 
-<section id="whatif" class="card" hidden>
-  <header class="rhd"><div><h2>What if...?</h2><p class="note">Pick a tool in your plan and see how the whole plan reroutes if it shuts down or becomes paid.</p></div></header>
-  <div class="lib-bar"><select id="wi-tool" aria-label="Tool"></select><select id="wi-kind" aria-label="What happens"><option value="gone">It shuts down</option><option value="paid">It becomes paid</option></select><button type="button" class="btn dark" id="wi-run">Re-plan</button></div>
-  <div id="wi-out"></div>
-</section>
-
-<section id="team" class="card">
+<div class="seg" id="pseg" data-group="plan" role="tablist" aria-label="More about this plan" hidden>
+  <button type="button" role="tab" aria-selected="true" data-tab="chain">Toolchain</button><button type="button" role="tab" aria-selected="false" data-tab="alt">Alternatives</button><button type="button" role="tab" aria-selected="false" data-tab="team">Team</button><button type="button" role="tab" aria-selected="false" data-tab="what">What if</button><button type="button" role="tab" aria-selected="false" data-tab="save">Save and export</button>
+</div>
+<div class="tabp" data-group="plan" data-tab="alt"><section id="recs" class="card" hidden>
+  <header class="rhd"><div><h2>Ranked tools for each step</h2><p class="note">Scored by fuzzy rules using only what the draft catalog knows: skill level, pricing type and platforms. Trust scores and real pros and cons arrive when tools are verified.</p></div><span class="badge">Draft data</span></header>
+  <div id="recs-body"></div>
+</section></div>
+<div class="tabp" data-group="plan" data-tab="team"><section id="team" class="card">
   <header class="rhd"><div><h2>Team mode</h2><p class="note">Add your team and the planner splits the work. Each task goes to the person whose skill level fits its tool, and the workload stays fair.</p></div><span class="badge">Draft data</span></header>
   <div class="lib-bar"><label class="tog">Team size <input id="team-n" type="number" min="1" max="8" value="3"></label><button type="button" class="btn dark" id="team-run">Split the work</button></div>
   <div id="team-people" class="people"></div>
   <div id="team-out"></div>
-</section>
-
-<section id="recs" class="card" hidden>
-  <header class="rhd"><div><h2>Ranked tools for each step</h2><p class="note">Scored by fuzzy rules using only what the draft catalog knows: skill level, pricing type and platforms. Trust scores and real pros and cons arrive when tools are verified.</p></div><span class="badge">Draft data</span></header>
-  <div id="recs-body"></div>
-</section>
-
-<section id="learn" class="card">
-  <header class="rhd"><div><h2>What it has learned</h2><p class="note">A small neural network learns from your "Worked" and "Didn't work" taps and nudges the scores. Recommendations improve with use.</p></div></header>
-  <div id="learn-body"></div>
-  <div class="cta"><button type="button" class="ghost" id="ln-export">Download my learning</button><label class="ghost filebtn">Load a backup<input type="file" id="ln-import" accept="application/json" hidden></label><button type="button" class="ghost" id="ln-reset">Reset</button></div>
-  <p class="note" id="ln-msg" role="status"></p>
-</section>
-
-<section id="export" class="card" hidden>
+</section></div>
+<div class="tabp" data-group="plan" data-tab="what"><section id="whatif" class="card" hidden>
+  <header class="rhd"><div><h2>What if...?</h2><p class="note">Pick a tool in your plan and see how the whole plan reroutes if it shuts down or becomes paid.</p></div></header>
+  <div class="lib-bar"><select id="wi-tool" aria-label="Tool"></select><select id="wi-kind" aria-label="What happens"><option value="gone">It shuts down</option><option value="paid">It becomes paid</option></select><button type="button" class="btn dark" id="wi-run">Re-plan</button></div>
+  <div id="wi-out"></div>
+</section></div>
+<div class="tabp" data-group="plan" data-tab="save"><section id="export" class="card" hidden>
   <header class="rhd"><div><h2>Export your plan</h2><p class="note">Take it with you as a checklist, an image or a PDF.</p></div></header>
   <div class="cta"><button type="button" class="btn dark" id="ex-md">Markdown checklist</button><button type="button" class="btn" id="ex-png">Image (PNG)</button><button type="button" class="btn" id="ex-pdf">PDF</button><button type="button" class="ghost" id="ex-copy">Copy checklist</button></div>
   <p class="note" id="ex-msg" role="status"></p>
 </section>
 
-<section id="saved" class="card">
+<section id="saved-stacks" class="card">
   <header class="rhd"><div><h2>Saved stacks</h2><p class="note">Save a plan with a name and open it later. A share link rebuilds the same plan for anyone who opens it. Saves stay on this device.</p></div></header>
   <div class="lib-bar"><input id="sv-name" type="text" placeholder="Name this stack, e.g. Coaching site" aria-label="Stack name"><button type="button" class="btn dark" id="sv-save">Save current plan</button></div>
   <div id="sv-list"></div><p class="note" id="sv-msg" role="status"></p>
-</section>
-
+</section></div>
 </div>
 <div class="pg" data-pg="library">
 <section id="library">
@@ -164,12 +158,10 @@
   <p class="note">Trust scores and the checklist for each tool are on the <a href="#/trust">Trust page</a>.</p>
   <div class="lib-bar">
     <input id="lib-q" type="search" placeholder="Search tools or tasks, e.g. poster" aria-label="Search tools">
-    <select id="lib-skill" aria-label="Skill level"><option value="">Any skill level</option><option value="beginner">Beginner only</option><option value="intermediate">Up to intermediate</option><option value="expert">All levels</option></select>
-    <select id="lib-plat" aria-label="Platform"><option value="">Any platform</option><option value="web">Web</option><option value="win">Windows</option><option value="mac">macOS</option><option value="lin">Linux</option><option value="and">Android</option><option value="ios">iOS</option></select>
-    <label class="tog"><input id="lib-free" type="checkbox"> Free to start</label>
     <button type="button" id="lib-clear" class="ghost">Clear</button>
   </div>
-  <div class="row" id="tpl"></div><div class="row" id="catchips"></div>
+  <div class="row" id="catchips"></div>
+  <details class="more"><summary>More filters</summary><div class="lib-bar"><select id="lib-skill" aria-label="Skill level"><option value="">Any skill level</option><option value="beginner">Beginner only</option><option value="intermediate">Up to intermediate</option><option value="expert">All levels</option></select><select id="lib-plat" aria-label="Platform"><option value="">Any platform</option><option value="web">Web</option><option value="win">Windows</option><option value="mac">macOS</option><option value="lin">Linux</option><option value="and">Android</option><option value="ios">iOS</option></select><label class="tog"><input id="lib-free" type="checkbox"> Free to start</label></div><div class="row" id="tpl"></div></details>
   <p class="note" id="lib-count" role="status"></p>
   <div class="tgrid" id="tgrid"></div>
 </section>
@@ -192,25 +184,67 @@
 </section>
 </div>
 <div class="pg" data-pg="stack">
-<section id="doctor" class="card">
+<div class="seg" data-group="stack" role="tablist" aria-label="Stack tools"><button type="button" role="tab" aria-selected="true" data-tab="doctor">Stack Doctor</button><button type="button" role="tab" aria-selected="false" data-tab="compare">Compare tools</button><button type="button" role="tab" aria-selected="false" data-tab="handoff">Handoffs</button></div>
+<div class="tabp on" data-group="stack" data-tab="doctor"><section id="doctor" class="card">
   <header class="rhd"><div><h2>Stack Doctor</h2><p class="note">Paste the tools you already use. It finds overlaps, free options, gaps and data-safety flags.</p></div></header>
   <textarea id="doc-in" rows="2" placeholder="Canva, Notion, Figma, Google Docs" aria-label="Tools you use"></textarea>
   <div class="cta"><button type="button" class="btn dark" id="doc-run">Check my stack</button><button type="button" class="ghost" id="doc-ex">Use an example</button></div>
   <div id="doc-out"></div>
-</section>
-
-<section id="cmp" class="card">
+</section></div>
+<div class="tabp" data-group="stack" data-tab="compare"><section id="cmp" class="card">
   <h2>Compare tools</h2><p class="note">Put two or three tools side by side on the same criteria. Tap "Compare" on any library card to add one.</p>
   <div class="lib-bar"><select id="cm-a" aria-label="Tool 1"></select><select id="cm-b" aria-label="Tool 2"></select><select id="cm-c" aria-label="Tool 3"></select></div>
   <div class="cmpwrap" id="cm-out"></div>
-</section>
-
-<section id="compat" class="card">
+</section></div>
+<div class="tabp" data-group="stack" data-tab="handoff"><section id="compat" class="card">
   <h2>Compatibility check</h2><p class="note">Pick two tools to see if one can hand its files to the other.</p>
   <div class="lib-bar"><select id="cc-a" aria-label="From tool"></select><b>then</b><select id="cc-b" aria-label="To tool"></select></div>
   <div id="cc-out"></div>
+</section></div>
+</div>
+<div class="pg" data-pg="profile">
+<section class="card prof">
+  <div class="phead"><button type="button" class="avatar big" id="pf-av" aria-label="Your avatar"></button>
+    <div class="pinfo"><label class="sr" for="pf-name">Your name</label><input id="pf-name" type="text" maxlength="40" placeholder="Add your name" autocomplete="off"><p class="note">Member since <b id="pf-since"></b>. Your profile is stored on this device only.</p></div></div>
+  <div class="swatches" id="pf-sw" role="group" aria-label="Avatar colour"></div>
+</section>
+
+<section class="card">
+  <h2>Preferences</h2>
+  <div class="prow"><label for="pf-skill"><b>Your usual skill level</b><small>Used when your goal does not say</small></label><select id="pf-skill"><option value="">Not set</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="expert">Expert</option></select></div>
+  <div class="prow"><label for="pf-budget"><b>Your usual monthly budget (₹)</b><small>Leave empty for no default</small></label><input id="pf-budget" type="number" min="0" max="100000" step="100" placeholder="None"></div>
+  <label class="prow"><span><b>Beginner mode</b><small>Plain words and a how-to-start guide for every tool</small></span><span class="bm"><input type="checkbox" id="bm"><span class="sw" aria-hidden="true"></span></span></label>
+  <label class="prow"><span><b>Notifications</b><small>Show the unread badge and update notices</small></span><span class="bm"><input type="checkbox" id="pf-notif"><span class="sw" aria-hidden="true"></span></span></label>
+  <label class="prow"><span><b>Reduce motion</b><small>Turn off animations</small></span><span class="bm"><input type="checkbox" id="pf-rm"><span class="sw" aria-hidden="true"></span></span></label>
+  <label class="prow"><span><b>Advanced tools</b><small>Show the engine view and developer pages</small></span><span class="bm"><input type="checkbox" id="pf-adv"><span class="sw" aria-hidden="true"></span></span></label>
+</section>
+
+<section id="learn" class="card">
+  <header class="rhd"><div><h2>What it has learned</h2><p class="note">A small neural network learns from your "Worked" and "Didn't work" taps and nudges the scores. Recommendations improve with use.</p></div></header>
+  <div id="learn-body"></div>
+  <div class="cta"><button type="button" class="ghost" id="ln-export">Download my learning</button><label class="ghost filebtn">Load a backup<input type="file" id="ln-import" accept="application/json" hidden></label><button type="button" class="ghost" id="ln-reset">Reset</button></div>
+  <p class="note" id="ln-msg" role="status"></p>
+</section>
+
+<section class="card">
+  <h2>Your data</h2>
+  <p class="note">Everything below is stored in this browser, not on a server.</p>
+  <ul class="counts" id="pf-counts"></ul>
+  <div class="cta"><button type="button" class="btn dark" id="pf-export">Download my data</button><label class="ghost filebtn">Import<input type="file" id="pf-import" accept="application/json" hidden></label><button type="button" class="ghost danger" id="pf-delete">Delete all my data</button></div>
+</section>
+
+<section class="card" id="pf-advcard" hidden>
+  <h2>Advanced</h2><p class="note">Developer-facing pages, for demos and debugging.</p>
+  <div class="cta"><button type="button" class="btn" data-go="brain">Engine view</button><button type="button" class="btn" data-go="roadmap">Roadmap and self-check</button></div>
+</section>
+
+<section class="card">
+  <h2>About and legal</h2>
+  <ul class="links2"><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li><li><a href="disclaimer.html">Disclaimer and how we rank</a></li><li><a data-site-mail data-label="Contact us">Contact us</a></li><li><a data-site-repo target="_blank" rel="noopener noreferrer">Report an error or suggest a tool</a></li></ul>
+  <p class="note">Catalog last checked <span data-site="catalogChecked"></span>. <span id="pf-ver"></span></p>
 </section>
 </div>
+
 <div class="pg" data-pg="brain">
 <section id="brain">
   <p class="tag">Brain View</p>
@@ -225,13 +259,16 @@
 <section id="status" class="card"><h2>Self-check</h2><ul id="health" class="health"></ul><p class="note" id="version-line"></p></section>
 </div>
 </main>
-<footer>Tool information is based on public policies, with a source and a date. It is guidance, not a guarantee.</footer>
+<footer><div class="flinks"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a data-site-mail data-label="Contact">Contact</a></div><p>Tool information is guidance based on public sources, not advice or a guarantee. Product names belong to their owners.</p></footer>
 </div>
 
+<div id="toasts" aria-live="polite" aria-atomic="true"></div>
+<div id="consent" class="consent" hidden role="region" aria-label="Privacy notice"><p>StackPilot saves your preferences on this device only. No tracking, no ads. <a href="privacy.html">Privacy</a></p><button type="button" class="btn sm" id="consent-ok">Got it</button></div>
 <div id="print-sheet" aria-hidden="true"></div>
 
-<nav class="dock" aria-label="Pages"><a href="#/home" data-pg="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a href="#/plan" data-pg="plan"><svg class="i"><use href="#route"/></svg><span>Plan</span></a><a href="#/library" data-pg="library"><svg class="i"><use href="#grid"/></svg><span>Library</span></a><a href="#/trust" data-pg="trust"><svg class="i"><use href="#shield"/></svg><span>Trust</span></a><a href="#/stack" data-pg="stack"><svg class="i"><use href="#pulse"/></svg><span>Stack</span></a><a href="#/brain" data-pg="brain"><svg class="i"><use href="#cpu"/></svg><span>Brain</span></a><a href="#/roadmap" data-pg="roadmap"><svg class="i"><use href="#saved"/></svg><span>Roadmap</span></a></nav>
+<nav class="dock" aria-label="Pages"><a href="#/home" data-pg="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a href="#/plan" data-pg="plan"><svg class="i"><use href="#route"/></svg><span>Plan</span></a><a href="#/library" data-pg="library"><svg class="i"><use href="#grid"/></svg><span>Library</span></a><a href="#/trust" data-pg="trust"><svg class="i"><use href="#shield"/></svg><span>Trust</span></a><a href="#/stack" data-pg="stack"><svg class="i"><use href="#pulse"/></svg><span>Stack</span></a><a href="#/profile" data-pg="profile"><svg class="i"><use href="#user"/></svg><span>Profile</span></a></nav>
 
+<script src="js/site.js" defer></script>
 <script src="js/parser.js" defer></script>
 <script src="js/fuzzy.js" defer></script>
 <script src="js/genetic.js" defer></script>
@@ -242,6 +279,8 @@
 <script src="js/team.js" defer></script>
 <script src="js/brain.js" defer></script>
 <script src="js/extras.js" defer></script>
+<script src="js/notify.js" defer></script>
+<script src="js/profile.js" defer></script>
 <script src="js/router.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
