@@ -21,16 +21,23 @@ window.SP = window.SP || {};
   const toast = m => window.SP.toast && window.SP.toast(m);
   function avatar(el) {
     el.style.background = `linear-gradient(135deg, ${COLORS[P.color][0]}, ${COLORS[P.color][1]})`;
-    if (P.name) el.textContent = P.name[0].toUpperCase(); else el.innerHTML = '<svg class="i"><use href="#user"/></svg>';
+    const who = P.name || (window.SP.auth && window.SP.auth.user && window.SP.auth.user.email) || "";
+    if (who) el.textContent = who[0].toUpperCase(); else el.innerHTML = '<svg class="i"><use href="#user"/></svg>';
   }
   function counts() {
     const n = k => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v.length : v ? Object.keys(v).length : 0; } catch (e) { return 0; } };
     const taps = window.SP.neural ? window.SP.neural.stats().n : 0;
     $("pf-counts").innerHTML = `<li><b>${n("stackpilot.stacks.v1")}</b> saved stacks</li><li><b>${n("stackpilot.ratings.v1")}</b> tool ratings</li><li><b>${taps}</b> learning taps</li>`;
   }
+  const advanced = () => window.SP.auth ? window.SP.auth.isAdmin() : P.adv;
+  let adminLoaded = false;
+  function adminTools() {   // the engine view is only downloaded for people allowed to see it
+    if (adminLoaded || !advanced()) return; adminLoaded = true;
+    const s = document.createElement("script"); s.src = "js/brain.js"; document.head.appendChild(s);
+  }
   function apply() {
     avatar($("avatar")); avatar($("pf-av"));
-    document.body.classList.toggle("rm", P.rm); $("pf-advcard").hidden = !P.adv;
+    document.body.classList.toggle("rm", P.rm); $("pf-advcard").hidden = !advanced(); adminTools();
     $("pf-sw").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", i === P.color));
     counts();
   }
@@ -66,7 +73,7 @@ window.SP = window.SP || {};
       if (!confirm("Delete everything StackPilot has saved on this device? This cannot be undone.")) return;
       Object.keys(mine()).forEach(k => localStorage.removeItem(k)); toast("All your data was deleted"); setTimeout(() => location.reload(), 900);
     });
-    document.addEventListener("sp:learned", counts); document.addEventListener("sp:page", e => { if (e.detail === "profile") counts(); });
+    document.addEventListener("sp:auth", apply); document.addEventListener("sp:learned", counts); document.addEventListener("sp:page", e => { if (e.detail === "profile") counts(); });
     apply();
   }
   init();

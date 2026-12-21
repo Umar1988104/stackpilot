@@ -3,10 +3,13 @@ window.SP = window.SP || {};
 (function () {
   const PAGES = { home: "Home", plan: "Plan", library: "Library", trust: "Trust", stack: "Stack Doctor", profile: "Profile", brain: "Engine view", roadmap: "Roadmap" };
   const GATED = { brain: 1, roadmap: 1 };                                   // only shown when "Advanced tools" is on
-  const adv = () => !!(window.SP.prefs && window.SP.prefs.get().adv);
+  const adv = () => window.SP.auth ? window.SP.auth.isAdmin() : !!(window.SP.prefs && window.SP.prefs.get().adv);
   const cur = () => { const h = location.hash.replace(/^#\/?/, "").split("/")[0]; return PAGES[h] ? h : "home"; };
+  let pending = null;   // a locked page someone asked for, so we can take them there once they are unlocked
   function show(p) {
-    if (GATED[p] && !adv()) { p = "home"; if (location.hash !== "#/home") history.replaceState(null, "", "#/home"); }
+    const A = window.SP.auth;
+    if (GATED[p] && A && A.enabled && !A.ready) { document.querySelectorAll(".pg").forEach(x => x.classList.remove("on")); return; }   // wait until we know who you are
+    if (GATED[p] && !adv()) { pending = p; p = "home"; if (location.hash !== "#/home") history.replaceState(null, "", "#/home"); }
     document.querySelectorAll(".pg").forEach(x => x.classList.toggle("on", x.dataset.pg === p));
     document.querySelectorAll(".dock a").forEach(a => { const on = a.dataset.pg === p; a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
     document.title = p === "home" ? "StackPilot: Your AI Tool Navigator" : PAGES[p] + " | StackPilot";
@@ -36,6 +39,7 @@ window.SP = window.SP || {};
     });
   });
   dock.addEventListener("pointerleave", () => items.forEach(reset));
+  document.addEventListener("sp:auth", () => { if (pending && adv()) { const q = pending; pending = null; window.SP.go(q); } else show(cur()); });
   document.addEventListener("sp:prefs", () => { if (GATED[cur()] && !adv()) show("home"); });
   show(cur());
 })();

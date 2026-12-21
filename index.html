@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StackPilot: Your AI Tool Navigator</title>
@@ -52,6 +52,7 @@
     <kbd>Enter</kbd>
   </form>
   <button type="button" id="install-btn" class="ghost" hidden>Install</button>
+  <button type="button" class="ghost sm" id="signin-btn" hidden>Sign in</button>
   <button type="button" class="round bellbtn" id="bellbtn" aria-label="Notifications" aria-expanded="false" aria-controls="npanel"><svg class="i"><use href="#bell"/></svg><i class="dot" id="bell-n" hidden>0</i></button>
   <button type="button" class="round me" id="avatar" data-go="profile" aria-label="Your profile"></button>
 </header>
@@ -203,6 +204,7 @@
 </section></div>
 </div>
 <div class="pg" data-pg="profile">
+<section class="card" id="pf-account" hidden></section>
 <section class="card prof">
   <div class="phead"><button type="button" class="avatar big" id="pf-av" aria-label="Your avatar"></button>
     <div class="pinfo"><label class="sr" for="pf-name">Your name</label><input id="pf-name" type="text" maxlength="40" placeholder="Add your name" autocomplete="off"><p class="note">Member since <b id="pf-since"></b>. Your profile is stored on this device only.</p></div></div>
@@ -216,7 +218,7 @@
   <label class="prow"><span><b>Beginner mode</b><small>Plain words and a how-to-start guide for every tool</small></span><span class="bm"><input type="checkbox" id="bm"><span class="sw" aria-hidden="true"></span></span></label>
   <label class="prow"><span><b>Notifications</b><small>Show the unread badge and update notices</small></span><span class="bm"><input type="checkbox" id="pf-notif"><span class="sw" aria-hidden="true"></span></span></label>
   <label class="prow"><span><b>Reduce motion</b><small>Turn off animations</small></span><span class="bm"><input type="checkbox" id="pf-rm"><span class="sw" aria-hidden="true"></span></span></label>
-  <label class="prow"><span><b>Advanced tools</b><small>Show the engine view and developer pages</small></span><span class="bm"><input type="checkbox" id="pf-adv"><span class="sw" aria-hidden="true"></span></span></label>
+  <label class="prow" id="pf-adv-row"><span><b>Advanced tools</b><small>Show the engine view and developer pages</small></span><span class="bm"><input type="checkbox" id="pf-adv"><span class="sw" aria-hidden="true"></span></span></label>
 </section>
 
 <section id="learn" class="card">
@@ -262,6 +264,7 @@
 <footer><div class="flinks"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a><a data-site-mail data-label="Contact">Contact</a></div><p>Tool information is guidance based on public sources, not advice or a guarantee. Product names belong to their owners.</p></footer>
 </div>
 
+<div id="authdlg" class="dlg" role="dialog" aria-modal="true" aria-labelledby="authttl" hidden><div class="dbox" id="authbox"></div></div>
 <div id="toasts" aria-live="polite" aria-atomic="true"></div>
 <div id="consent" class="consent" hidden role="region" aria-label="Privacy notice"><p>StackPilot saves your preferences on this device only. No tracking, no ads. <a href="privacy.html">Privacy</a></p><button type="button" class="btn sm" id="consent-ok">Got it</button></div>
 <div id="print-sheet" aria-hidden="true"></div>
@@ -269,6 +272,7 @@
 <nav class="dock" aria-label="Pages"><a href="#/home" data-pg="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a><a href="#/plan" data-pg="plan"><svg class="i"><use href="#route"/></svg><span>Plan</span></a><a href="#/library" data-pg="library"><svg class="i"><use href="#grid"/></svg><span>Library</span></a><a href="#/trust" data-pg="trust"><svg class="i"><use href="#shield"/></svg><span>Trust</span></a><a href="#/stack" data-pg="stack"><svg class="i"><use href="#pulse"/></svg><span>Stack</span></a><a href="#/profile" data-pg="profile"><svg class="i"><use href="#user"/></svg><span>Profile</span></a></nav>
 
 <script src="js/site.js" defer></script>
+<script src="js/auth.js" defer></script>
 <script src="js/parser.js" defer></script>
 <script src="js/fuzzy.js" defer></script>
 <script src="js/genetic.js" defer></script>
@@ -277,7 +281,6 @@
 <script src="js/ui.js" defer></script>
 <script src="js/doctor.js" defer></script>
 <script src="js/team.js" defer></script>
-<script src="js/brain.js" defer></script>
 <script src="js/extras.js" defer></script>
 <script src="js/notify.js" defer></script>
 <script src="js/profile.js" defer></script>

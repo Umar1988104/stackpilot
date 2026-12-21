@@ -5,5 +5,7 @@
   "siteUrl": "",
   "jurisdiction": "India",
   "legalUpdated": "2026-12-20",
-  "catalogChecked": "2026-12-19"
+  "catalogChecked": "2026-12-19",
+  "supabaseUrl": "",
+  "supabaseAnonKey": ""
 }

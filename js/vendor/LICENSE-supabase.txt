@@ -1,0 +1,4 @@
+supabase-js 2.120.1
+MIT License. Copyright (c) 2020 Supabase.
+Source: https://github.com/supabase/supabase-js
+Vendored so the site loads no third-party scripts.

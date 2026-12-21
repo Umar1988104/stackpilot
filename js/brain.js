@@ -110,6 +110,7 @@ window.SP = window.SP || {};
     place(it, gmax);
   }
   window.SP.brain = { ready: true, render };
+  setTimeout(() => { if (document.querySelector('.pg[data-pg="brain"]').classList.contains("on")) render(); }, 0);
   const visible = () => document.querySelector('.pg[data-pg="brain"]').classList.contains("on");
   document.addEventListener("sp:page", e => { if (e.detail === "brain") render(); else clearInterval(timer); });
   ["sp:planned", "sp:learned"].forEach(ev => document.addEventListener(ev, () => { if (visible()) setTimeout(render, 30); }));

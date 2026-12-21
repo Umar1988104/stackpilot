@@ -1,0 +1,32 @@
+name: Backup Supabase tables
+# A stop-gap for the free plan, which has no automatic backups. It copies your tables (not the sign-in accounts),
+# ENCRYPTS the copy, and keeps it as a workflow artifact for 30 days. Artifacts on a public repo can be downloaded by
+# others, so never remove the encryption step.
+# Needs repository secrets: SUPABASE_DB_URL (use the "Session pooler" connection string) and BACKUP_PASSPHRASE (a long random phrase).
+on:
+  schedule:
+    - cron: "41 3 * * 0"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install the Postgres client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client
+      - name: Dump and encrypt
+        env:
+          DB: ${{ secrets.SUPABASE_DB_URL }}
+          PASS: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          test -n "$DB" -a -n "$PASS" || { echo "Secrets not set, nothing to do."; exit 0; }
+          pg_dump "$DB" --schema=public --data-only --no-owner | gzip | openssl enc -aes-256-cbc -pbkdf2 -salt -pass env:PASS -out backup.sql.gz.enc
+          ls -l backup.sql.gz.enc
+      - name: Keep the encrypted copy
+        if: hashFiles('backup.sql.gz.enc') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: stackpilot-backup-${{ github.run_id }}
+          path: backup.sql.gz.enc
+          retention-days: 30

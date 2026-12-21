@@ -29,7 +29,7 @@ window.SP.ui = { ready: true };
       <p>${esc(t.description)}</p>
       <div class="meta">${window.SP.trust.badge(t)}<span>${esc(t.skill)}</span>${t.platforms.map(p => `<span>${PLAT[p] || esc(p)}</span>`).join("")}</div>
       ${window.SP.extras ? window.SP.extras.howto(t) : ""}${window.SP.trust.evidence(t)}
-      <footer><span class="dr">${t.status === "verified" ? "Verified " + esc(t.lastVerified) : t.status === "partial" ? "Partly checked " + esc(t.lastVerified) : "Draft, not verified yet"}</span><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Visit site</a><button type="button" class="chip sm" data-cmp="${t.id}">Compare</button></footer></article>`).join("")
+      <footer><span class="dr">${t.status === "verified" ? "Verified " + esc(t.lastVerified) : t.status === "partial" ? "Partly checked " + esc(t.lastVerified) : t.status === "partner" ? "Submitted by the maker" : "Draft, not verified yet"}</span><a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">Visit site</a><button type="button" class="chip sm" data-cmp="${t.id}">Compare</button></footer></article>`).join("")
       : '<p class="note">No tools match these filters. Try clearing one.</p>';
   }
   function bind() {
@@ -53,8 +53,8 @@ window.SP.ui = { ready: true };
     $("lib-q").value = ""; $("lib-free").checked = st.free; $("lib-skill").value = st.skill; $("lib-plat").value = st.plat;
     chips(); render();
   };
-  const loadP = Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(([a, b]) => {
-    tools = a.tools; flows = b.flows; window.SP.neural.init(tools, flows); bind(); chips(); render(); renderLearn();
+  const loadP = Promise.all([fetch("data/tools.json").then(r => r.json()), fetch("data/flows.json").then(r => r.json())]).then(async ([a, b]) => {
+    tools = await window.SP.auth.mergeCatalog(a.tools); flows = b.flows; window.SP.neural.init(tools, flows); bind(); chips(); render(); renderLearn();
   }).catch(() => { $("lib-count").textContent = "Could not load the catalog. Check that data/tools.json is uploaded."; });
 
   // Stage 3: ranked tools for each step of the detected goal(s)

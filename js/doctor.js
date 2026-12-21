@@ -91,9 +91,9 @@ window.SP = window.SP || {};
     const chips = () => { $("tr-chips").innerHTML = [["ver", "Sourced trust data only"], ["os", "Open source"], ["rt", "Real-time collaboration"]].map(c => `<button type="button" class="chip${st[c[0]] ? " on" : ""}" data-f="${c[0]}">${c[1]}</button>`).join(""); };
     function render() {
       const q = st.q.toLowerCase();
-      let l = tools.filter(t => (!q || (t.name + " " + t.description + " " + t.category).toLowerCase().includes(q)) && (!st.ver || t.status !== "draft") && (!st.os || t.model === "open-source") && (!st.rt || t.collab === "realtime"));
+      let l = tools.filter(t => (!q || (t.name + " " + t.description + " " + t.category).toLowerCase().includes(q)) && (!st.ver || (t.status === "verified" || t.status === "partial")) && (!st.os || t.model === "open-source") && (!st.rt || t.collab === "realtime"));
       l.sort((a, b) => st.sort === "name" ? a.name.localeCompare(b.name) : st.sort === "mine" ? (R[b.id] || 0) - (R[a.id] || 0) || a.name.localeCompare(b.name) : (b.trustScore ?? -1) - (a.trustScore ?? -1) || a.name.localeCompare(b.name));
-      const scored = tools.filter(t => t.trustScore != null).length, src = tools.filter(t => t.status !== "draft").length;
+      const scored = tools.filter(t => t.trustScore != null).length, src = tools.filter(t => (t.status === "verified" || t.status === "partial")).length;
       $("tr-count").textContent = `Showing ${l.length} of ${tools.length}. ${scored} have a trust score and ${src} have sourced data. The rest are not verified yet, so they are hidden until you turn off "Sourced trust data only".`;
       $("tr-grid").innerHTML = l.map(t => { const s = sec(t), k = trust.cls(t.trustScore ?? 0), r = R[t.id] || 0; return `<article class="tc"><div class="th"><span class="av">${esc(t.name[0])}</span><div><h3>${esc(t.name)}</h3><small>${CATS[t.category]}</small></div>
         <span class="gauge ${t.trustScore == null ? "none" : k}" style="--p:${t.trustScore ?? 0}" data-n="${t.trustScore ?? "?"}" title="${t.trustScore == null ? "Not scored yet" : "Trust score"}"></span></div>
